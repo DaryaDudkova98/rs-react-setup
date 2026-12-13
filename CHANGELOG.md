@@ -49,3 +49,10 @@
 - **Options considered:** A state-like `[value, setValue]` API vs. a reducer-like `[state, dispatch]` API. Chose the reducer-like API to preserve the existing `useReducer` flow in `SavedLocationsContext` without rewriting it.
 - **Decision & justification:** Implemented persistence as a reusable hook rather than inline logic, satisfying the task requirement. Used the lazy initializer argument of `useReducer` to read from storage only once on mount, avoiding unnecessary reads.
 - **TODO:** Implement `useEffect` with `AbortController` for per-item refetch cleanup (Feature 6).
+
+## 2026-12-13 — Implementing refetch with useEffect and AbortController (Feature 6)
+
+- **Did:** Extracted the saved location UI into a new `SavedLocationCard` component. Moved the refetch logic from an event handler into a `useEffect` that watches the item's `status`. Added an `AbortController` to cancel the fetch request when the component unmounts or the status changes.
+- **Options considered:** Handle the fetch directly inside an `onClick` handler vs. a `useEffect` driven by the reducer's state. Chose `useEffect` because it provides a clean cleanup mechanism (aborting the request) and decouples the fetching logic from the UI event.
+- **Decision & justification:** Used `useEffect` with a dependency array of the location's data and status. The cleanup function calls `controller.abort()`, preventing state updates on unmounted components and canceling stale requests, which satisfies the task requirement for effect cleanup.
+- **TODO:** Write unit tests for the reducer, hooks, and components (Feature 8). Add the Error Boundary (Feature 7).
