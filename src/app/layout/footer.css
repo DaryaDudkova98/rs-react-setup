@@ -1,0 +1,44 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  padding: 20px 0;
+}
+
+.icon-rsschool {
+  width: 150px;
+  height: auto;
+}
+
+.link-socials__gitHub,
+.link-socials__discord {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.link-socials__gitHub:hover,
+.link-socials__discord:hover {
+  opacity: 0.7;
+}
+
+.link-socials__gitHub a,
+.link-socials__discord a {
+  color: var(--color-text-main);
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.link-socials__gitHub a:hover,
+.link-socials__discord a:hover {
+  color: var(--color-primary);
+}
+
+.icon-gitHub,
+.icon-discord {
+  width: 32px;
+  height: 32px;
+}

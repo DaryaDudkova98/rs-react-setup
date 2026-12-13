@@ -1,1 +1,35 @@
 # Decision log — Weather Dashboard (Task 1)
+
+<<<<<<< HEAD
+=======
+
+## 2026-12-13 - Project setup
+
+- **Did:** Add the `typescript/ban-ts-comment` rule to `.oxlintrc.json` and forbid `@ts-ignore`.
+- **Options considered:** Forbid only `@ts-ignore` or all TypeScript directives; also considered banning `any`. Compared the task's specific requirements with the need to keep other directives available (`@ts-expect-error`, etc.).
+- **Decision & justification:** Forbid only `@ts-ignore` because the task explicitly requires it; leave the other directives available so legitimate cases are not blocked.
+- **TODO:** Verify that the rule actually flags `@ts-ignore` when the linter runs.
+
+## 2026-12-13 — Search structure and state access
+
+- **Did:** Recorded the planned search-page composition and state-sharing approach before implementation.
+- **Options considered:** A page composing the form and results directly, or a search widget containing both; a combined form or separate controls; props or Context for passing state. Compared component boundaries, nesting, and which components read the state. See docs/TASK.md → Feature 2 / Technical Requirements and docs/hooks.md → Basic Hooks (useState, useContext).
+- **Decision & justification:** Use a search widget containing the form and results, with separate controls inside the form. Pass the `units` state through Context because it travels through several layers from the page to the selector, so props do not need to be threaded through intermediate components. `createContext` is created once, the Provider in `SearchPage` supplies `units`/`setUnits`, and `UnitsSelector` reads them via `useContext`. `citySearch` is not covered in this entry.
+- **Concepts explained:** Context can provide state to nested consumers without passing props through each intermediate component.
+- **TODO:** Build the search-page layout: the search area (city input, units selector, Search button) and the results area; connect the units selector to `units` through Context.
+
+## 2026-12-13 — Choosing the folder structure
+
+- **Did:** Recorded the planned source layout before creating folders.
+- **Options considered:** A flat `src/components/` or the layered `app/pages/widgets/features/entities/shared`. Compared alignment with the recorded search-widget and context decisions and future Features 4–6.
+- **Decision & justification:** Use the layered structure because the search widget, saved-locations context, and `useLocalStorage` hook already require separate layers; a flat folder would need to be reorganized later.
+- **TODO:** Create the folders and migrate `App.tsx`.
+
+## 2026-12-13 — Implementing the search layout and controlled inputs
+
+- **Did:** Built the search-page layout with a 80/20 split between the results and saved locations. Extracted `SearchBar`, `WeatherResults`, and `SavedLocations` into separate feature components. Added controlled `city` and `units` states in `SearchPage` and shared them via `SearchContext` using `useContext`. The input clear button works.
+- **Options considered:** Keep state local to `SearchBar` or lift it to `SearchPage` and share via Context. Placed the state in `SearchPage` because both the search submission (Feature 3) and the saved-locations logic (Feature 4) will need access to the selected city and units.
+- **Decision & justification:** Used `useState` and a custom Context (`SearchContext`) to avoid prop drilling and align with the previously planned architecture.
+- **TODO:** Fetch weather data on form submit using the selected city and units (Feature 3).
+
+> > > > > > > aaee472 (feat: implement search layout and controlled inputs with context)

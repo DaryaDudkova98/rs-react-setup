@@ -1,0 +1,71 @@
+.current-weather {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  border-radius: var(--radius-l);
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.current-weather__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.current-weather__label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.current-weather__save-btn {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-light);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 16px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.current-weather__save-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.current-weather__city {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+}
+
+.current-weather__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.current-weather__temp {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.current-weather__desc {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.current-weather__details {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  opacity: 0.9;
+}
