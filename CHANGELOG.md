@@ -56,3 +56,10 @@
 - **Options considered:** Handle the fetch directly inside an `onClick` handler vs. a `useEffect` driven by the reducer's state. Chose `useEffect` because it provides a clean cleanup mechanism (aborting the request) and decouples the fetching logic from the UI event.
 - **Decision & justification:** Used `useEffect` with a dependency array of the location's data and status. The cleanup function calls `controller.abort()`, preventing state updates on unmounted components and canceling stale requests, which satisfies the task requirement for effect cleanup.
 - **TODO:** Write unit tests for the reducer, hooks, and components (Feature 8). Add the Error Boundary (Feature 7).
+
+## 2026-12-13 — Implementing Error Boundary (Feature 7)
+
+- **Did:** Created a class-based `ErrorBoundary` component with `getDerivedStateFromError` and `componentDidCatch`. Added a custom `ErrorFallback` UI with a Retry button. Wrapped the `SearchPage` in the boundary to isolate failures. Temporarily added an `ErrorTrigger` button to verify the fallback and recovery flow.
+- **Options considered:** Wrap the entire `App` or individual widgets. Chose to wrap the page (and later individual widgets as planned) so the Header and Footer remain interactive if a child throws.
+- **Decision & justification:** Used the standard React class lifecycle methods. Implemented a controlled `handleReset` method to allow users to recover from the error without reloading the page. The fallback UI is styled to match the application's design.
+- **TODO:** Write unit tests for the reducer, hooks, and components (Feature 8).

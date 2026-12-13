@@ -5,9 +5,9 @@ interface Props {
 
 export function ErrorFallback({ error, onRetry }: Props) {
   return (
-    <div style={{ 
-      padding: '40px', 
-      textAlign: 'center', 
+    <div style={{
+      padding: '40px',
+      textAlign: 'center',
       backgroundColor: 'var(--color-surface)',
       borderRadius: 'var(--radius-l)',
       margin: '20px 0',
