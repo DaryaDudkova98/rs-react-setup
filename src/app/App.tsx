@@ -1,7 +1,7 @@
 import { Header } from './layout/Header';
 import { Footer } from './layout/Footer';
 import { SearchPage } from '../pages/SearchPage';
-import './App.css';
+import { ErrorBoundary } from './ErrorBoundary';
 
 export function App() {
   return (
@@ -9,7 +9,9 @@ export function App() {
       <Header />
 
       <main className="main-content">
-        <SearchPage />
+        <ErrorBoundary>
+          <SearchPage />
+        </ErrorBoundary>
       </main>
 
       <Footer />
