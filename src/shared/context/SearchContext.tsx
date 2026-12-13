@@ -18,6 +18,8 @@ interface SearchContextType {
   isLoading: boolean;
   error: string | null;
   search: () => Promise<void>;
+  
+  location: { lat: number; lon: number } | null;
 }
 
 export const SearchContext = createContext<SearchContextType | null>(null);

@@ -41,9 +41,7 @@
   padding: 16px;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .saved-location-card:hover {
@@ -88,9 +86,7 @@
   border-radius: var(--radius-md);
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
 .saved-locations__add-btn:hover {
@@ -121,9 +117,7 @@
   justify-content: center;
   padding: 4px;
   border-radius: 50%;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .saved-location-card__delete-btn:hover {
@@ -134,4 +128,25 @@
 .saved-location-card__delete-btn img {
   width: 16px;
   height: 16px;
+}
+
+.saved-location-card__refetch-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.saved-location-card__refetch-btn:hover {
+  background-color: var(--color-bg-main);
+  color: var(--color-primary);
+}
+
+.saved-location-card__refetch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SearchContext } from '../shared/context/SearchContext';
+import type { WeatherData } from '../shared/context/SearchContext';
 import { geocodeCity, fetchWeather } from '../shared/api/weatherApi';
 import './SearchPage.css';
 import { SearchBar } from '../features/SearchBar';
@@ -9,20 +10,25 @@ import { SavedLocations } from '../features/SavedLocations';
 export function SearchPage() {
     const [city, setCity] = useState('');
     const [units, setUnits] = useState<'metric' | 'imperial'>('metric');
-    
-    const [weather, setWeather] = useState<any>(null);
+
+    const [weather, setWeather] = useState<WeatherData | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-        const search = async () => {
+    const [location, setLocation] = useState<{ lat: number; lon: number } | null>(null);
+
+    const search = async () => {
         if (!city.trim()) return;
 
         setIsLoading(true);
         setError(null);
 
         try {
-            const location = await geocodeCity(city);
-            const weatherData = await fetchWeather(location.latitude, location.longitude, units);
+            const result = await geocodeCity(city);
+            
+            setLocation({ lat: result.latitude, lon: result.longitude });
+            
+            const weatherData = await fetchWeather(result.latitude, result.longitude, units);
             
             await new Promise((resolve) => setTimeout(resolve, 700));
             
@@ -34,6 +40,7 @@ export function SearchPage() {
                 setError('An unknown error occurred');
             }
             setWeather(null);
+            setLocation(null);
         } finally {
             setIsLoading(false);
         }
@@ -43,7 +50,8 @@ export function SearchPage() {
         <SearchContext.Provider value={{
             city, setCity,
             units, setUnits,
-            weather, isLoading, error, search
+            weather, isLoading, error, search,
+            location
         }}>
             <div className="searchPage">
                 <SearchBar />
