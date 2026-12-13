@@ -1,6 +1,7 @@
-import { createContext, useContext, useReducer } from 'react';
+import { createContext, useContext } from 'react';
 import { savedLocationsReducer } from './savedLocationsReducer';
 import type { SavedLocation, Action } from './savedLocationsReducer';
+import { useLocalStorage } from '../../shared/hooks/useLocalStorage';
 
 interface SavedLocationsContextType {
   locations: SavedLocation[];
@@ -10,7 +11,11 @@ interface SavedLocationsContextType {
 const SavedLocationsContext = createContext<SavedLocationsContextType | null>(null);
 
 export function SavedLocationsProvider({ children }: { children: React.ReactNode }) {
-  const [locations, dispatch] = useReducer(savedLocationsReducer, []);
+  const [locations, dispatch] = useLocalStorage<SavedLocation[], Action>(
+    'saved-locations',
+    savedLocationsReducer,
+    []
+  );
 
   return (
     <SavedLocationsContext.Provider value={{ locations, dispatch }}>

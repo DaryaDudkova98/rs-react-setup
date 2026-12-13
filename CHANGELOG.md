@@ -42,3 +42,10 @@
 - **Options considered:** Use `useState` or `useReducer`. Chose `useReducer` (as planned) because the saved list has complex state transitions (idle → loading → success/error per item) that are cleaner to express with pure actions.
 - **Decision & justification:** Used a custom context (`SavedLocationsProvider`) to avoid prop drilling. The reducer checks for duplicates by comparing coordinates, preventing the same location from being added twice.
 - **Next steps (Features 5 & 6):** Wrap refetch requests in `useEffect` with `AbortController` cleanup, and add persistence via the `useLocalStorage` hook.
+
+## 2026-12-13 — Implementing persistence with useLocalStorage (Feature 5)
+
+- **Did:** Created a custom `useLocalStorage` hook that wraps `useReducer` to lazily initialize state from `localStorage` and sync it back on every change. Connected the hook to `SavedLocationsProvider` so the saved locations list persists across page reloads.
+- **Options considered:** A state-like `[value, setValue]` API vs. a reducer-like `[state, dispatch]` API. Chose the reducer-like API to preserve the existing `useReducer` flow in `SavedLocationsContext` without rewriting it.
+- **Decision & justification:** Implemented persistence as a reusable hook rather than inline logic, satisfying the task requirement. Used the lazy initializer argument of `useReducer` to read from storage only once on mount, avoiding unnecessary reads.
+- **TODO:** Implement `useEffect` with `AbortController` for per-item refetch cleanup (Feature 6).
