@@ -35,3 +35,10 @@
 - **Options considered:** Use `fetch` directly with `AbortController` (as planned) vs. a data-fetching library like React Query. Stuck with native `fetch` to keep dependencies minimal and focus on React fundamentals.
 - **Decision & justification:** Search is triggered strictly on form submit. A custom `isLoading` state was used with a timer to prevent loader flickering. Error states are caught and displayed visibly while keeping the console clean.
 - **TODO:** Implement saved locations (Feature 4) using `useReducer`.
+
+## 2026-12-13 — Implementing saved locations (Feature 4)
+
+- **Did:** Implemented `savedLocationsReducer` with actions for adding, removing, and refetching locations. Created `SavedLocationsContext` using `useReducer` to manage the list. Added the "Save" button in `CurrentWeather` and per-location "Refetch" and "Remove" buttons in the UI. The list displays real data and handles duplicates by coordinates.
+- **Options considered:** Use `useState` or `useReducer`. Chose `useReducer` (as planned) because the saved list has complex state transitions (idle → loading → success/error per item) that are cleaner to express with pure actions.
+- **Decision & justification:** Used a custom context (`SavedLocationsProvider`) to avoid prop drilling. The reducer checks for duplicates by comparing coordinates, preventing the same location from being added twice.
+- **Next steps (Features 5 & 6):** Wrap refetch requests in `useEffect` with `AbortController` cleanup, and add persistence via the `useLocalStorage` hook.

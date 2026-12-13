@@ -1,5 +1,5 @@
 import { useSavedLocations } from './SavedLocations/SavedLocationsContext';
-import { fetchWeather } from '../shared/api/weatherApi'; // Импортируем API
+import { fetchWeather } from '../shared/api/weatherApi';
 import clearIcon from '../shared/assets/img/clear-search.svg';
 import './SavedLocations.css';
 
@@ -10,40 +10,35 @@ export function SavedLocations() {
     dispatch({ type: 'REMOVE_LOCATION', payload: id });
   };
 
-  // НОВАЯ ФУНКЦИЯ: перезапрос погоды
   const handleRefetch = async (id: string) => {
     const loc = locations.find(l => l.id === id);
     if (!loc) return;
 
-    // 1. Ставим статус загрузки в нашем редьюсере
     dispatch({ type: 'START_REFETCH', payload: id });
 
     try {
-      // 2. Делаем запрос к API по сохраненным координатам
       const weatherData = await fetchWeather(loc.latitude, loc.longitude, loc.units);
-      
-      // 3. Обновляем статус на success и сохраняем новые данные
-      dispatch({ 
-        type: 'FINISH_REFETCH', 
-        payload: { 
-          id: id, 
-          status: 'success', 
-          weather: { 
-            tempC: weatherData.temperature, 
-            code: weatherData.weathercode, 
-            fetchedAt: Date.now() 
-          } 
-        } 
+
+      dispatch({
+        type: 'FINISH_REFETCH',
+        payload: {
+          id: id,
+          status: 'success',
+          weather: {
+            tempC: weatherData.temperature,
+            code: weatherData.weathercode,
+            fetchedAt: Date.now()
+          }
+        }
       });
     } catch (err) {
-      // 4. Если ошибка — ставим статус error
-      dispatch({ 
-        type: 'FINISH_REFETCH', 
-        payload: { 
-          id: id, 
-          status: 'error', 
-          error: 'Failed to update' 
-        } 
+      dispatch({
+        type: 'FINISH_REFETCH',
+        payload: {
+          id: id,
+          status: 'error',
+          error: 'Failed to update'
+        }
       });
     }
   };
@@ -78,19 +73,18 @@ export function SavedLocations() {
                     {Math.round(loc.weather.tempC)}°
                   </span>
                 )}
-                
-                {/* НОВАЯ КНОПКА REFETCH */}
-                <button 
+
+                <button
                   className="saved-location-card__refetch-btn"
                   onClick={() => handleRefetch(loc.id)}
-                  disabled={loc.status === 'loading'} // Блокируем, если уже грузится
+                  disabled={loc.status === 'loading'}
                   title="Refresh weather"
                 >
                   {loc.status === 'loading' ? '...' : '↻'}
                 </button>
 
-                <button 
-                  className="saved-location-card__delete-btn" 
+                <button
+                  className="saved-location-card__delete-btn"
                   aria-label="Remove location"
                   onClick={() => handleRemove(loc.id)}
                 >

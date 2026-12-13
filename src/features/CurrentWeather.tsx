@@ -1,12 +1,10 @@
 import { useSearchContext } from '../shared/context/SearchContext';
-import { useSavedLocations } from './SavedLocations/SavedLocationsContext'; // Проверьте путь к вашему контексту
+import { useSavedLocations } from './SavedLocations/SavedLocationsContext';
 import { getWeatherIconUrl } from '../shared/utils/weatherCodes';
 import './CurrentWeather.css';
 
 export function CurrentWeather() {
-  // 1. Достаем location из контекста поиска
   const { weather, city, units, location } = useSearchContext();
-  // 2. Достаем dispatch из контекста сохраненных локаций
   const { dispatch } = useSavedLocations();
 
   if (!weather) {
@@ -20,14 +18,13 @@ export function CurrentWeather() {
   const tempSymbol = units === 'metric' ? '°C' : '°F';
   const iconUrl = getWeatherIconUrl(weather.weathercode);
 
-  // 3. Создаем обработчик сохранения
   const handleSave = () => {
-    if (!location) return; // Если координат нет, ничего не делаем
+    if (!location) return;
 
     dispatch({
       type: 'ADD_LOCATION',
       payload: {
-        id: Date.now().toString(), // Простой ID на основе времени
+        id: Date.now().toString(),
         name: city,
         latitude: location.lat,
         longitude: location.lon,
@@ -46,7 +43,6 @@ export function CurrentWeather() {
     <div className="current-weather">
       <div className="current-weather__header">
         <span className="current-weather__label">CURRENT WEATHER</span>
-        {/* Привязываем handleSave к кнопке */}
         <button className="current-weather__save-btn" onClick={handleSave}>
           Saved
         </button>
