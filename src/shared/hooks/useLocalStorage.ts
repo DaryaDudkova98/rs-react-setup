@@ -1,9 +1,9 @@
-import { useEffect, useReducer } from 'react';
+import { useEffect, useReducer } from "react";
 
 export function useLocalStorage<T, A>(
   key: string,
   reducer: (state: T, action: A) => T,
-  initialState: T
+  initialState: T,
 ) {
   const [state, dispatch] = useReducer(reducer, initialState, (initial) => {
     try {

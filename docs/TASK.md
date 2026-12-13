@@ -78,8 +78,8 @@ the assistant follows those rules and keeps the decision log with you.
 - Saved locations are displayed as a **list**; each stored item has this shape:
 
 ```ts
-type Units = 'metric' | 'imperial';
-type Status = 'idle' | 'loading' | 'success' | 'error';
+type Units = "metric" | "imperial";
+type Status = "idle" | "loading" | "success" | "error";
 
 interface SavedLocation {
   id: string;

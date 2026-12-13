@@ -10,22 +10,22 @@
  * Keep it dependency-free and fast.
  * ===================== /AI-COACH-RULES =====================
  */
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
-const repoRoot = join(import.meta.dirname, '..', '..');
+const repoRoot = join(import.meta.dirname, "..", "..");
 const instructionFiles = [
-  'CLAUDE.md',
-  'AGENTS.md',
-  'GEMINI.md',
-  '.github/copilot-instructions.md',
-  '.cursor/rules/coaching.mdc',
+  "CLAUDE.md",
+  "AGENTS.md",
+  "GEMINI.md",
+  ".github/copilot-instructions.md",
+  ".cursor/rules/coaching.mdc",
 ];
 
 // Drain stdin (Cursor sends the prompt payload as JSON); the check doesn't need its contents.
 process.stdin.resume();
-process.stdin.on('data', () => {});
-process.stdin.on('end', respond);
+process.stdin.on("data", () => {});
+process.stdin.on("end", respond);
 // Don't hang if stdin is never closed.
 setTimeout(respond, 1000).unref();
 
@@ -33,14 +33,16 @@ let responded = false;
 function respond() {
   if (responded) return;
   responded = true;
-  const missing = instructionFiles.filter((f) => !existsSync(join(repoRoot, f)));
+  const missing = instructionFiles.filter(
+    (f) => !existsSync(join(repoRoot, f)),
+  );
   const result =
     missing.length === 0
       ? { continue: true }
       : {
           continue: false,
-          user_message: `The AI coaching harness has been stripped (missing: ${missing.join(', ')}). Restore these files (git checkout -- <file>) before continuing — see README.md.`,
+          user_message: `The AI coaching harness has been stripped (missing: ${missing.join(", ")}). Restore these files (git checkout -- <file>) before continuing — see README.md.`,
         };
-  process.stdout.write(JSON.stringify(result) + '\n');
+  process.stdout.write(JSON.stringify(result) + "\n");
   process.exit(0);
 }

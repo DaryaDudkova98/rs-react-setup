@@ -1,78 +1,101 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
-import { SavedLocationCard } from '../features/SavedLocations/SavedLocationCard';
-import { useSavedLocations } from '../features/SavedLocations/SavedLocationsContext';
-import type { SavedLocation } from '../features/SavedLocations/savedLocationsReducer';
-import * as api from '../shared/api/weatherApi';
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { SavedLocationCard } from "../features/SavedLocations/SavedLocationCard";
+import { useSavedLocations } from "../features/SavedLocations/SavedLocationsContext";
+import type { SavedLocation } from "../features/SavedLocations/savedLocationsReducer";
+import * as api from "../shared/api/weatherApi";
 
-vi.mock('../features/SavedLocations/SavedLocationsContext', () => ({
+vi.mock("../features/SavedLocations/SavedLocationsContext", () => ({
   useSavedLocations: vi.fn(),
 }));
 
-vi.mock('../shared/api/weatherApi', () => ({
+vi.mock("../shared/api/weatherApi", () => ({
   fetchWeather: vi.fn(),
 }));
 
 const mockLocation: SavedLocation = {
-  id: '1',
-  name: 'London',
+  id: "1",
+  name: "London",
   latitude: 51.5,
   longitude: -0.1,
-  units: 'metric',
-  status: 'idle',
-  weather: { tempC: 20, code: 0, fetchedAt: Date.now() }
+  units: "metric",
+  status: "idle",
+  weather: { tempC: 20, code: 0, fetchedAt: Date.now() },
 };
 
-describe('SavedLocationCard', () => {
-  it('renders location info and calls dispatch on remove', () => {
+// БЛОК 1: Проверка кнопок
+describe("SavedLocationCard - actions", () => {
+  it("renders location info and calls dispatch on remove", () => {
     const mockDispatch = vi.fn();
-    (useSavedLocations as any).mockReturnValue({ locations: [], dispatch: mockDispatch });
+    vi.mocked(useSavedLocations).mockReturnValue({
+      locations: [],
+      dispatch: mockDispatch,
+    });
 
     render(<SavedLocationCard location={mockLocation} />);
 
-    expect(screen.getByText('London')).toBeInTheDocument();
-    expect(screen.getByText('20°')).toBeInTheDocument();
+    expect(screen.getByText("London")).toBeInTheDocument();
+    expect(screen.getByText("20°")).toBeInTheDocument();
 
-    const removeBtn = screen.getByRole('button', { name: /remove location/i });
+    const removeBtn = screen.getByRole("button", { name: /remove location/iu });
     fireEvent.click(removeBtn);
 
     expect(mockDispatch).toHaveBeenCalledWith({
-      type: 'REMOVE_LOCATION',
-      payload: '1',
+      type: "REMOVE_LOCATION",
+      payload: "1",
     });
   });
 
-  it('calls dispatch on refetch', () => {
+  it("calls dispatch on refetch", () => {
     const mockDispatch = vi.fn();
-    (useSavedLocations as any).mockReturnValue({ locations: [], dispatch: mockDispatch });
-    
+    vi.mocked(useSavedLocations).mockReturnValue({
+      locations: [],
+      dispatch: mockDispatch,
+    });
+
     render(<SavedLocationCard location={mockLocation} />);
-    
-    const refetchBtn = screen.getByText('↻');
+
+    const refetchBtn = screen.getByText("↻");
     fireEvent.click(refetchBtn);
-    
+
     expect(mockDispatch).toHaveBeenCalledWith({
-      type: 'START_REFETCH',
-      payload: '1',
+      type: "START_REFETCH",
+      payload: "1",
     });
   });
+});
 
-  it('fetches weather when status is loading', async () => {
+// БЛОК 2: Проверка useEffect с API
+describe("SavedLocationCard - API integration", () => {
+  it("fetches weather when status is loading", async () => {
     const mockDispatch = vi.fn();
-    (useSavedLocations as any).mockReturnValue({ locations: [], dispatch: mockDispatch });
-    
-    (api.fetchWeather as any).mockResolvedValue({ temperature: 15, weathercode: 1, windspeed: 10 });
+    vi.mocked(useSavedLocations).mockReturnValue({
+      locations: [],
+      dispatch: mockDispatch,
+    });
 
-    const loadingLocation = { ...mockLocation, status: 'loading' as const };
+    vi.mocked(api.fetchWeather).mockResolvedValue({
+      temperature: 15,
+      weathercode: 1,
+      windspeed: 10,
+      time: "2026-12-13T12:00",
+    });
+
+    const loadingLocation = { ...mockLocation, status: "loading" as const };
     render(<SavedLocationCard location={loadingLocation} />);
 
     await waitFor(() => {
-      expect(api.fetchWeather).toHaveBeenCalledWith(51.5, -0.1, 'metric', expect.any(AbortSignal));
+      expect(api.fetchWeather).toHaveBeenCalledWith(
+        51.5,
+        -0.1,
+        "metric",
+        expect.any(AbortSignal),
+      );
       expect(mockDispatch).toHaveBeenCalledWith({
-        type: 'FINISH_REFETCH',
+        type: "FINISH_REFETCH",
         payload: expect.objectContaining({
-          id: '1',
-          status: 'success',
+          id: "1",
+          status: "success",
         }),
       });
     });

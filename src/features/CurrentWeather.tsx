@@ -1,7 +1,7 @@
-import { useSearchContext } from '../shared/context/SearchContext';
-import { useSavedLocations } from './SavedLocations/SavedLocationsContext';
-import { getWeatherIconUrl } from '../shared/utils/weatherCodes';
-import './CurrentWeather.css';
+import { useSearchContext } from "../shared/context/SearchContext";
+import { useSavedLocations } from "./SavedLocations/SavedLocationsContext";
+import { getWeatherIconUrl } from "../shared/utils/weatherCodes";
+import "./CurrentWeather.css";
 
 export function CurrentWeather() {
   const { weather, city, units, location } = useSearchContext();
@@ -15,27 +15,27 @@ export function CurrentWeather() {
     );
   }
 
-  const tempSymbol = units === 'metric' ? '°C' : '°F';
+  const tempSymbol = units === "metric" ? "°C" : "°F";
   const iconUrl = getWeatherIconUrl(weather.weathercode);
 
   const handleSave = () => {
     if (!location) return;
 
     dispatch({
-      type: 'ADD_LOCATION',
+      type: "ADD_LOCATION",
       payload: {
         id: Date.now().toString(),
         name: city,
         latitude: location.lat,
         longitude: location.lon,
         units: units,
-        status: 'success',
+        status: "success",
         weather: {
           tempC: weather.temperature,
           code: weather.weathercode,
-          fetchedAt: Date.now()
-        }
-      }
+          fetchedAt: Date.now(),
+        },
+      },
     });
   };
 
@@ -47,17 +47,18 @@ export function CurrentWeather() {
           Saved
         </button>
       </div>
-      
+
       <h2 className="current-weather__city">{city}</h2>
-      
+
       <div className="current-weather__main">
         <div className="current-weather__temp">
-          {Math.round(weather.temperature)}{tempSymbol}
+          {Math.round(weather.temperature)}
+          {tempSymbol}
         </div>
       </div>
-      
+
       <img src={iconUrl} alt="weather icon" width={80} height={80} />
-      
+
       <div className="current-weather__details">
         <span>Wind {weather.windspeed} km/h</span>
       </div>

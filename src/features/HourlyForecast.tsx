@@ -1,4 +1,4 @@
-import './HourlyForecast.css';
+import "./HourlyForecast.css";
 
 export function HourlyForecast() {
   return (
