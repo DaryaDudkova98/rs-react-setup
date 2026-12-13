@@ -1,0 +1,36 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { SearchBar } from '../features/SearchBar';
+import { useSearchContext } from '../shared/context/SearchContext';
+
+vi.mock('../shared/context/SearchContext', () => ({
+  useSearchContext: vi.fn(),
+}));
+
+describe('SearchBar', () => {
+  it('updates city input and calls search on submit', () => {
+    const mockSetCity = vi.fn();
+    const mockSearch = vi.fn();
+
+    (useSearchContext as any).mockReturnValue({
+      city: '',
+      setCity: mockSetCity,
+      units: 'metric',
+      setUnits: vi.fn(),
+      search: mockSearch,
+      isLoading: false,
+      error: null,
+    });
+
+    render(<SearchBar />);
+
+    const input = screen.getByPlaceholderText(/enter your name of city/i);
+    fireEvent.change(input, { target: { value: 'Paris' } });
+    expect(mockSetCity).toHaveBeenCalledWith('Paris');
+
+    const searchBtn = screen.getByRole('button', { name: /search/i });
+    fireEvent.click(searchBtn);
+    
+    expect(mockSearch).toHaveBeenCalled();
+  });
+});

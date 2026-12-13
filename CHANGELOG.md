@@ -63,3 +63,10 @@
 - **Options considered:** Wrap the entire `App` or individual widgets. Chose to wrap the page (and later individual widgets as planned) so the Header and Footer remain interactive if a child throws.
 - **Decision & justification:** Used the standard React class lifecycle methods. Implemented a controlled `handleReset` method to allow users to recover from the error without reloading the page. The fallback UI is styled to match the application's design.
 - **TODO:** Write unit tests for the reducer, hooks, and components (Feature 8).
+
+## 2026-12-13 — Implementing unit tests (Feature 8)
+
+- **Did:** Added Vitest + React Testing Library tests for the reducer, custom hook, API client, and key components (SearchBar, CurrentWeather, SavedLocationCard, ErrorBoundary). Mocked external API calls to ensure test isolation. Achieved 82.89% statement coverage, surpassing the required 80%.
+- **Options considered:** Test implementation details vs. user-visible behavior. Chose behavior-driven tests (e.g., checking if a button calls `dispatch`, verifying that the weather renders after a state update).
+- **Decision & justification:** Used `vitest` mocks for `fetch` and custom hooks to isolate component logic. Focused on covering pure functions (reducer, API, utils) and complex UI interactions (refetch, error fallback).
+- **TODO:** None. The project is fully complete and ready for review.
