@@ -1,8 +1,5 @@
 # Decision log — Weather Dashboard (Task 1)
 
-<<<<<<< HEAD
-=======
-
 ## 2026-12-13 - Project setup
 
 - **Did:** Add the `typescript/ban-ts-comment` rule to `.oxlintrc.json` and forbid `@ts-ignore`.
@@ -32,4 +29,9 @@
 - **Decision & justification:** Used `useState` and a custom Context (`SearchContext`) to avoid prop drilling and align with the previously planned architecture.
 - **TODO:** Fetch weather data on form submit using the selected city and units (Feature 3).
 
-> > > > > > > aaee472 (feat: implement search layout and controlled inputs with context)
+## 2026-12-13 — Implementing API integration, loading, and error states
+
+- **Did:** Added `geocodeCity` and `fetchWeather` functions in `shared/api`. Connected the search form to fetch weather data on submit. Added `weather`, `isLoading`, and `error` states to `SearchPage` and shared them via Context. The UI now displays real weather data with dynamic icons from the Meteocons repository. Added a loader animation and a user-friendly error message for failed requests.
+- **Options considered:** Use `fetch` directly with `AbortController` (as planned) vs. a data-fetching library like React Query. Stuck with native `fetch` to keep dependencies minimal and focus on React fundamentals.
+- **Decision & justification:** Search is triggered strictly on form submit. A custom `isLoading` state was used with a timer to prevent loader flickering. Error states are caught and displayed visibly while keeping the console clean.
+- **TODO:** Implement saved locations (Feature 4) using `useReducer`.

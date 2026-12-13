@@ -5,17 +5,21 @@ import searchIcon from '../shared/assets/img/icon-search.svg';
 import clearIcon from '../shared/assets/img/clear-search.svg';
 
 export function SearchBar() {
-  const { city, setCity, units, setUnits } = useSearchContext();
+  const { city, setCity, units, setUnits, search, isLoading, error } = useSearchContext();
 
   return (
     <div className="search">
       <h3 className="search__title">Search</h3>
       <h2 className="search__block-title">Weather at a glance.</h2>
-      <h5 className="search__block-subTitle">
-        Look up a city for local conditions and an hourly forecast.
-      </h5>
-
-      <form className="search-wrapper" onSubmit={(e) => e.preventDefault()}>
+      <h5 className="search__block-subTitle">Look up a city for local conditions and an hourly forecast.</h5>
+      
+      <form
+        className="search-wrapper"
+        onSubmit={(e) => {
+          e.preventDefault();
+          search();
+        }}
+      >
         <div className="search-input-wrapper">
           <img src={searchIcon} alt="search" className="search-input-icon" />
 
@@ -26,29 +30,42 @@ export function SearchBar() {
             value={city}
             onChange={(e) => setCity(e.target.value)}
           />
-
+  
           <button type="button" className="search-clear-btn" onClick={() => setCity('')}>
             <img src={clearIcon} alt="clear" />
           </button>
         </div>
-        <div className="search-controls">
+        <div className='search-controls'>
           <label className="search-units-label">
-            Units:
-            <select
-              name="selectedUnit"
-              className="search-units-select"
-              value={units}
-              onChange={(e) => setUnits(e.target.value as 'metric' | 'imperial')}
-            >
-              <option value="metric">metric</option>
-              <option value="imperial">imperial</option>
-            </select>
-          </label>
-          <button type="submit" className="search-submit-btn">
-            Search <img src={arrowIcon} alt="icon arrow-right" />
-          </button>
+          Units:
+          <select
+            name="selectedUnit"
+            className="search-units-select"
+            value={units}
+            onChange={(e) => setUnits(e.target.value as 'metric' | 'imperial')}
+          >
+            <option value="metric">metric</option>
+            <option value="imperial">imperial</option>
+          </select>
+        </label>
+         <button type="submit" className="search-submit-btn" disabled={isLoading}>
+           {isLoading ? 'Searching...' : 'Search'}
+           <img src={arrowIcon} alt="icon arrow-right" />
+         </button>
         </div>
       </form>
+
+      {isLoading && (
+          <div className="loader-wrapper">
+            <span className="loader"></span>
+          </div>
+        )}
+      
+      {error && (
+        <p className="search-error" style={{ marginTop: '10px', color: 'red' }}>
+          {error}
+        </p>
+      )}
     </div>
   );
 }

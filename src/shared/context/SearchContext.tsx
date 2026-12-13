@@ -2,11 +2,22 @@ import { createContext, useContext } from 'react';
 
 type Units = 'metric' | 'imperial';
 
+export interface WeatherData {
+  temperature: number;
+  weathercode: number;
+  windspeed: number;
+}
+
 interface SearchContextType {
   city: string;
   setCity: (value: string) => void;
   units: Units;
   setUnits: (value: Units) => void;
+  
+  weather: WeatherData | null;
+  isLoading: boolean;
+  error: string | null;
+  search: () => Promise<void>;
 }
 
 export const SearchContext = createContext<SearchContextType | null>(null);
