@@ -21,6 +21,7 @@ describe('SearchBar', () => {
       isLoading: false,
       error: null,
       weather: null,
+      hourly: [],
       location: null,
     });
 
