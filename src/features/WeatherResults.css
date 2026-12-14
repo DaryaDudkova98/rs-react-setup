@@ -20,11 +20,6 @@
   margin: 0;
 }
 
-.components__results-updated {
-  font-size: 12px;
-  color: var(--color-text-muted);
-}
-
 .results-grid {
   display: flex;
   flex-direction: row;

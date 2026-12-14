@@ -7,7 +7,6 @@ export function WeatherResults() {
     <div className="components__results">
       <div className="components__results-header">
         <h3 className="components__results-subTitle">Results</h3>
-        <span className="components__results-updated">Updated at 12:00 WEST</span>
       </div>
 
       <CurrentWeather />
