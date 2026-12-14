@@ -9,7 +9,7 @@ export function Footer() {
       <a href="https://rs.school/courses/reactjs" target="_blank" rel="noopener noreferrer">
         <img src={rsSchoolLogo} className="icon-rsschool" alt="logo rsSchool" />
       </a>
-      <p>© 2026 WEATHER DESK</p>
+      <p>© 2026 WEATHER DASHBOARD</p>
       <div className="link-socials">
         <div className="link-socials__gitHub">
           <img src={githubIcon} className="icon-gitHub" alt="icon gitHub" />
