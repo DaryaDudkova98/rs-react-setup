@@ -1,23 +1,21 @@
-import { useState } from "react";
-import { SearchContext } from "../shared/context/SearchContext";
-import type { WeatherData } from "../shared/context/SearchContext";
-import { geocodeCity, fetchWeather } from "../shared/api/weatherApi";
-import "./SearchPage.css";
-import { SearchBar } from "../features/SearchBar";
-import { WeatherResults } from "../features/WeatherResults";
-import { SavedLocations } from "../features/SavedLocations";
+import { useState } from 'react';
+import { SearchContext } from '../shared/context/SearchContext';
+import type { WeatherData } from '../shared/context/SearchContext';
+import { geocodeCity, fetchWeather } from '../shared/api/weatherApi';
+import './SearchPage.css';
+import { SearchBar } from '../features/SearchBar';
+import { WeatherResults } from '../features/WeatherResults';
+import { SavedLocations } from '../features/SavedLocations';
 
 export function SearchPage() {
-  const [city, setCity] = useState("");
-  const [units, setUnits] = useState<"metric" | "imperial">("metric");
+  const [city, setCity] = useState('');
+  const [units, setUnits] = useState<'metric' | 'imperial'>('metric');
 
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [location, setLocation] = useState<{ lat: number; lon: number } | null>(
-    null,
-  );
+  const [location, setLocation] = useState<{ lat: number; lon: number } | null>(null);
 
   const search = async () => {
     if (!city.trim()) return;
@@ -30,11 +28,7 @@ export function SearchPage() {
 
       setLocation({ lat: result.latitude, lon: result.longitude });
 
-      const weatherData = await fetchWeather(
-        result.latitude,
-        result.longitude,
-        units,
-      );
+      const weatherData = await fetchWeather(result.latitude, result.longitude, units);
 
       await new Promise((resolve) => setTimeout(resolve, 700));
 
@@ -43,7 +37,7 @@ export function SearchPage() {
       if (err instanceof Error) {
         setError(err.message);
       } else {
-        setError("An unknown error occurred");
+        setError('An unknown error occurred');
       }
       setWeather(null);
       setLocation(null);

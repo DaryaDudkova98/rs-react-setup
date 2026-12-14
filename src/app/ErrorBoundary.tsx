@@ -1,5 +1,5 @@
-import { Component, type ErrorInfo, type ReactNode } from "react";
-import { ErrorFallback } from "../shared/ui/ErrorFallback/ErrorFallback";
+import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { ErrorFallback } from '../shared/ui/ErrorFallback/ErrorFallback';
 
 interface Props {
   children: ReactNode;
@@ -22,7 +22,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("Uncaught error:", error, errorInfo);
+    console.error('Uncaught error:', error, errorInfo);
   }
 
   private handleReset = () => {
@@ -35,9 +35,7 @@ export class ErrorBoundary extends Component<Props, State> {
         return this.props.fallback;
       }
 
-      return (
-        <ErrorFallback error={this.state.error} onRetry={this.handleReset} />
-      );
+      return <ErrorFallback error={this.state.error} onRetry={this.handleReset} />;
     }
 
     return this.props.children;

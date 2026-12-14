@@ -1,12 +1,11 @@
-import "./SearchBar.css";
-import { useSearchContext } from "../shared/context/SearchContext";
-import arrowIcon from "../shared/assets/img/arrow-right.svg";
-import searchIcon from "../shared/assets/img/icon-search.svg";
-import clearIcon from "../shared/assets/img/clear-search.svg";
+import './SearchBar.css';
+import { useSearchContext } from '../shared/context/SearchContext';
+import arrowIcon from '../shared/assets/img/arrow-right.svg';
+import searchIcon from '../shared/assets/img/icon-search.svg';
+import clearIcon from '../shared/assets/img/clear-search.svg';
 
 export function SearchBar() {
-  const { city, setCity, units, setUnits, search, isLoading, error } =
-    useSearchContext();
+  const { city, setCity, units, setUnits, search, isLoading, error } = useSearchContext();
 
   return (
     <div className="search">
@@ -34,11 +33,7 @@ export function SearchBar() {
             onChange={(e) => setCity(e.target.value)}
           />
 
-          <button
-            type="button"
-            className="search-clear-btn"
-            onClick={() => setCity("")}
-          >
+          <button type="button" className="search-clear-btn" onClick={() => setCity('')}>
             <img src={clearIcon} alt="clear" />
           </button>
         </div>
@@ -49,20 +44,14 @@ export function SearchBar() {
               name="selectedUnit"
               className="search-units-select"
               value={units}
-              onChange={(e) =>
-                setUnits(e.target.value as "metric" | "imperial")
-              }
+              onChange={(e) => setUnits(e.target.value as 'metric' | 'imperial')}
             >
               <option value="metric">metric</option>
               <option value="imperial">imperial</option>
             </select>
           </label>
-          <button
-            type="submit"
-            className="search-submit-btn"
-            disabled={isLoading}
-          >
-            {isLoading ? "Searching..." : "Search"}
+          <button type="submit" className="search-submit-btn" disabled={isLoading}>
+            {isLoading ? 'Searching...' : 'Search'}
             <img src={arrowIcon} alt="icon arrow-right" />
           </button>
         </div>
@@ -75,7 +64,7 @@ export function SearchBar() {
       )}
 
       {error && (
-        <p className="search-error" style={{ marginTop: "10px", color: "red" }}>
+        <p className="search-error" style={{ marginTop: '10px', color: 'red' }}>
           {error}
         </p>
       )}

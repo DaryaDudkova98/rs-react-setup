@@ -1,21 +1,21 @@
-import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect, vi } from "vitest";
-import { SearchBar } from "../features/SearchBar";
-import { useSearchContext } from "../shared/context/SearchContext";
+import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { SearchBar } from '../features/SearchBar';
+import { useSearchContext } from '../shared/context/SearchContext';
 
-vi.mock("../shared/context/SearchContext", () => ({
+vi.mock('../shared/context/SearchContext', () => ({
   useSearchContext: vi.fn(),
 }));
 
-describe("SearchBar", () => {
-  it("updates city input and calls search on submit", () => {
+describe('SearchBar', () => {
+  it('updates city input and calls search on submit', () => {
     const mockSetCity = vi.fn();
     const mockSearch = vi.fn();
 
     vi.mocked(useSearchContext).mockReturnValue({
-      city: "",
+      city: '',
       setCity: mockSetCity,
-      units: "metric",
+      units: 'metric',
       setUnits: vi.fn(),
       search: mockSearch,
       isLoading: false,
@@ -27,10 +27,10 @@ describe("SearchBar", () => {
     render(<SearchBar />);
 
     const input = screen.getByPlaceholderText(/enter your name of city/iu);
-    fireEvent.change(input, { target: { value: "Paris" } });
-    expect(mockSetCity).toHaveBeenCalledWith("Paris");
+    fireEvent.change(input, { target: { value: 'Paris' } });
+    expect(mockSetCity).toHaveBeenCalledWith('Paris');
 
-    const searchBtn = screen.getByRole("button", { name: /search/iu });
+    const searchBtn = screen.getByRole('button', { name: /search/iu });
     fireEvent.click(searchBtn);
 
     expect(mockSearch).toHaveBeenCalled();

@@ -22,10 +22,7 @@ interface WeatherResponse {
   current_weather: CurrentWeather;
 }
 
-export async function geocodeCity(
-  city: string,
-  signal?: AbortSignal,
-): Promise<GeocodingResult> {
+export async function geocodeCity(city: string, signal?: AbortSignal): Promise<GeocodingResult> {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
 
   const response = await fetch(url, { signal });
@@ -46,10 +43,10 @@ export async function geocodeCity(
 export async function fetchWeather(
   lat: number,
   lon: number,
-  units: "metric" | "imperial",
+  units: 'metric' | 'imperial',
   signal?: AbortSignal,
 ): Promise<CurrentWeather> {
-  const tempUnit = units === "metric" ? "celsius" : "fahrenheit";
+  const tempUnit = units === 'metric' ? 'celsius' : 'fahrenheit';
 
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&temperature_unit=${tempUnit}&format=json`;
 
@@ -62,7 +59,7 @@ export async function fetchWeather(
   const data: WeatherResponse = await response.json();
 
   if (!data.current_weather) {
-    throw new Error("Weather data is missing in the response");
+    throw new Error('Weather data is missing in the response');
   }
 
   return data.current_weather;

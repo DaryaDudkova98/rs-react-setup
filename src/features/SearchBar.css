@@ -140,21 +140,9 @@
   display: block;
   margin: auto;
   background-image:
-    radial-gradient(
-      circle 25px at 25px 25px,
-      var(--color-primary) 100%,
-      transparent 0
-    ),
-    radial-gradient(
-      circle 50px at 50px 50px,
-      var(--color-primary) 100%,
-      transparent 0
-    ),
-    radial-gradient(
-      circle 25px at 25px 25px,
-      var(--color-primary) 100%,
-      transparent 0
-    ),
+    radial-gradient(circle 25px at 25px 25px, var(--color-primary) 100%, transparent 0),
+    radial-gradient(circle 50px at 50px 50px, var(--color-primary) 100%, transparent 0),
+    radial-gradient(circle 25px at 25px 25px, var(--color-primary) 100%, transparent 0),
     linear-gradient(var(--color-primary) 50px, transparent 0);
   background-size:
     50px 50px,
@@ -172,7 +160,7 @@
 }
 
 .loader::after {
-  content: "";
+  content: '';
   left: 50%;
   margin-left: -18px;
   bottom: 20px;

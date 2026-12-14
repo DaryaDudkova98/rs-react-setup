@@ -1,7 +1,7 @@
-import { useSearchContext } from "../shared/context/SearchContext";
-import { useSavedLocations } from "./SavedLocations/SavedLocationsContext";
-import { getWeatherIconUrl } from "../shared/utils/weatherCodes";
-import "./CurrentWeather.css";
+import { useSearchContext } from '../shared/context/SearchContext';
+import { useSavedLocations } from './SavedLocations/SavedLocationsContext';
+import { getWeatherIconUrl } from '../shared/utils/weatherCodes';
+import './CurrentWeather.css';
 
 export function CurrentWeather() {
   const { weather, city, units, location } = useSearchContext();
@@ -15,21 +15,21 @@ export function CurrentWeather() {
     );
   }
 
-  const tempSymbol = units === "metric" ? "°C" : "°F";
+  const tempSymbol = units === 'metric' ? '°C' : '°F';
   const iconUrl = getWeatherIconUrl(weather.weathercode);
 
   const handleSave = () => {
     if (!location) return;
 
     dispatch({
-      type: "ADD_LOCATION",
+      type: 'ADD_LOCATION',
       payload: {
         id: Date.now().toString(),
         name: city,
         latitude: location.lat,
         longitude: location.lon,
         units: units,
-        status: "success",
+        status: 'success',
         weather: {
           tempC: weather.temperature,
           code: weather.weathercode,

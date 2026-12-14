@@ -1,6 +1,6 @@
 export function getWeatherIconUrl(code: number): string {
   const baseUrl =
-    "https://raw.githubusercontent.com/basmilius/weather-icons/dev/production/fill/svg/";
+    'https://raw.githubusercontent.com/basmilius/weather-icons/dev/production/fill/svg/';
 
   if (code === 0) return `${baseUrl}clear-day.svg`;
   if (code === 1 || code === 2) return `${baseUrl}partly-cloudy-day.svg`;

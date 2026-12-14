@@ -10,7 +10,7 @@ body {
   background-color: var(--color-bg-main);
   color: var(--color-text-main);
   font-family:
-    "Inter",
+    'Inter',
     system-ui,
     -apple-system,
     sans-serif;

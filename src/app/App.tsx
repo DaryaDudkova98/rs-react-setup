@@ -1,7 +1,7 @@
-import { Header } from "./layout/Header";
-import { Footer } from "./layout/Footer";
-import { SearchPage } from "../pages/SearchPage";
-import { ErrorBoundary } from "./ErrorBoundary";
+import { Header } from './layout/Header';
+import { Footer } from './layout/Footer';
+import { SearchPage } from '../pages/SearchPage';
+import { ErrorBoundary } from './ErrorBoundary';
 
 export function App() {
   return (

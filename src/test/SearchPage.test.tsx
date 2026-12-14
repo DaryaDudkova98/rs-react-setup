@@ -1,21 +1,21 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { describe, it, expect, vi } from "vitest";
-import { SearchPage } from "../pages/SearchPage";
-import { SavedLocationsProvider } from "../features/SavedLocations/SavedLocationsContext";
-import * as api from "../shared/api/weatherApi";
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { SearchPage } from '../pages/SearchPage';
+import { SavedLocationsProvider } from '../features/SavedLocations/SavedLocationsContext';
+import * as api from '../shared/api/weatherApi';
 
-vi.mock("../shared/api/weatherApi", () => ({
+vi.mock('../shared/api/weatherApi', () => ({
   geocodeCity: vi.fn(),
   fetchWeather: vi.fn(),
 }));
 
-describe("SearchPage", () => {
-  it("renders and calls API on search", async () => {
+describe('SearchPage', () => {
+  it('renders and calls API on search', async () => {
     vi.mocked(api.geocodeCity).mockResolvedValue({
       latitude: 10,
       longitude: 20,
-      name: "Test",
-      country: "TestCountry",
+      name: 'Test',
+      country: 'TestCountry',
       id: 1,
     });
 
@@ -23,7 +23,7 @@ describe("SearchPage", () => {
       temperature: 25,
       weathercode: 0,
       windspeed: 5,
-      time: "2026-12-13T12:00",
+      time: '2026-12-13T12:00',
     });
 
     render(
@@ -33,15 +33,15 @@ describe("SearchPage", () => {
     );
 
     const input = screen.getByPlaceholderText(/enter your name of city/iu);
-    fireEvent.change(input, { target: { value: "London" } });
+    fireEvent.change(input, { target: { value: 'London' } });
 
-    const searchBtn = screen.getByRole("button", { name: /search/iu });
+    const searchBtn = screen.getByRole('button', { name: /search/iu });
     fireEvent.click(searchBtn);
 
     await waitFor(
       () => {
-        expect(api.geocodeCity).toHaveBeenCalledWith("London");
-        expect(api.fetchWeather).toHaveBeenCalledWith(10, 20, "metric");
+        expect(api.geocodeCity).toHaveBeenCalledWith('London');
+        expect(api.fetchWeather).toHaveBeenCalledWith(10, 20, 'metric');
       },
       { timeout: 2000 },
     );

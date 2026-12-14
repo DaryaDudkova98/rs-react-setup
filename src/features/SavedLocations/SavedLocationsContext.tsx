@@ -1,24 +1,18 @@
-import { createContext, useContext } from "react";
-import { savedLocationsReducer } from "./savedLocationsReducer";
-import type { SavedLocation, Action } from "./savedLocationsReducer";
-import { useLocalStorage } from "../../shared/hooks/useLocalStorage";
+import { createContext, useContext } from 'react';
+import { savedLocationsReducer } from './savedLocationsReducer';
+import type { SavedLocation, Action } from './savedLocationsReducer';
+import { useLocalStorage } from '../../shared/hooks/useLocalStorage';
 
 interface SavedLocationsContextType {
   locations: SavedLocation[];
   dispatch: React.Dispatch<Action>;
 }
 
-const SavedLocationsContext = createContext<SavedLocationsContextType | null>(
-  null,
-);
+const SavedLocationsContext = createContext<SavedLocationsContextType | null>(null);
 
-export function SavedLocationsProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function SavedLocationsProvider({ children }: { children: React.ReactNode }) {
   const [locations, dispatch] = useLocalStorage<SavedLocation[], Action>(
-    "saved-locations",
+    'saved-locations',
     savedLocationsReducer,
     [],
   );
@@ -33,9 +27,7 @@ export function SavedLocationsProvider({
 export function useSavedLocations() {
   const context = useContext(SavedLocationsContext);
   if (!context) {
-    throw new Error(
-      "useSavedLocations must be used within SavedLocationsProvider",
-    );
+    throw new Error('useSavedLocations must be used within SavedLocationsProvider');
   }
   return context;
 }

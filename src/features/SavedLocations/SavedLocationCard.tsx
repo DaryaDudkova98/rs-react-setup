@@ -1,8 +1,8 @@
-import { useEffect } from "react";
-import { useSavedLocations } from "./SavedLocationsContext";
-import { fetchWeather } from "../../shared/api/weatherApi";
-import type { SavedLocation } from "./savedLocationsReducer";
-import clearIcon from "../../shared/assets/img/clear-search.svg";
+import { useEffect } from 'react';
+import { useSavedLocations } from './SavedLocationsContext';
+import { fetchWeather } from '../../shared/api/weatherApi';
+import type { SavedLocation } from './savedLocationsReducer';
+import clearIcon from '../../shared/assets/img/clear-search.svg';
 
 interface Props {
   location: SavedLocation;
@@ -12,7 +12,7 @@ export function SavedLocationCard({ location }: Props) {
   const { dispatch } = useSavedLocations();
 
   useEffect(() => {
-    if (location.status !== "loading") return;
+    if (location.status !== 'loading') return;
 
     const controller = new AbortController();
 
@@ -26,10 +26,10 @@ export function SavedLocationCard({ location }: Props) {
         );
 
         dispatch({
-          type: "FINISH_REFETCH",
+          type: 'FINISH_REFETCH',
           payload: {
             id: location.id,
-            status: "success",
+            status: 'success',
             weather: {
               tempC: weatherData.temperature,
               code: weatherData.weathercode,
@@ -38,14 +38,14 @@ export function SavedLocationCard({ location }: Props) {
           },
         });
       } catch (err) {
-        if (err instanceof Error && err.name === "AbortError") return;
+        if (err instanceof Error && err.name === 'AbortError') return;
 
         dispatch({
-          type: "FINISH_REFETCH",
+          type: 'FINISH_REFETCH',
           payload: {
             id: location.id,
-            status: "error",
-            error: "Failed to fetch",
+            status: 'error',
+            error: 'Failed to fetch',
           },
         });
       }
@@ -66,11 +66,11 @@ export function SavedLocationCard({ location }: Props) {
   ]);
 
   const handleRemove = () => {
-    dispatch({ type: "REMOVE_LOCATION", payload: location.id });
+    dispatch({ type: 'REMOVE_LOCATION', payload: location.id });
   };
 
   const handleRefetch = () => {
-    dispatch({ type: "START_REFETCH", payload: location.id });
+    dispatch({ type: 'START_REFETCH', payload: location.id });
   };
 
   return (
@@ -79,25 +79,22 @@ export function SavedLocationCard({ location }: Props) {
         <div className="saved-location-card__info">
           <span className="saved-location-card__city">{location.name}</span>
           <span className="saved-location-card__country">
-            Lat: {location.latitude.toFixed(2)}, Lon:{" "}
-            {location.longitude.toFixed(2)}
+            Lat: {location.latitude.toFixed(2)}, Lon: {location.longitude.toFixed(2)}
           </span>
         </div>
 
         <div className="saved-location-card__actions">
           {location.weather && (
-            <span className="saved-location-card__temp">
-              {Math.round(location.weather.tempC)}°
-            </span>
+            <span className="saved-location-card__temp">{Math.round(location.weather.tempC)}°</span>
           )}
 
           <button
             className="saved-location-card__refetch-btn"
             onClick={handleRefetch}
-            disabled={location.status === "loading"}
+            disabled={location.status === 'loading'}
             title="Refresh weather"
           >
-            {location.status === "loading" ? "..." : "↻"}
+            {location.status === 'loading' ? '...' : '↻'}
           </button>
 
           <button
