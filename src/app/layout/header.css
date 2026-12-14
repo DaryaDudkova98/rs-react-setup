@@ -11,3 +11,17 @@
   text-transform: uppercase;
   font-size: 21px;
 }
+
+.header__error-btn {
+  margin-left: auto;
+  background-color: transparent;
+  border: 1px solid var(--color-border, #ccc);
+  border-radius: var(--radius-s, 6px);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.header__error-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}

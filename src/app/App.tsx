@@ -6,15 +6,13 @@ import { ErrorBoundary } from './ErrorBoundary';
 export function App() {
   return (
     <div className="app">
-      <Header />
-
-      <main className="main-content">
-        <ErrorBoundary>
+      <ErrorBoundary>
+        <Header />
+        <main className="main-content">
           <SearchPage />
-        </ErrorBoundary>
-      </main>
-
-      <Footer />
+        </main>
+        <Footer />
+      </ErrorBoundary>
     </div>
   );
 }
