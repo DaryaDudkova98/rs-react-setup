@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { SearchContext } from '../shared/context/SearchContext';
 import type { WeatherData } from '../shared/context/SearchContext';
-import { geocodeCity, fetchWeather } from '../shared/api/weatherApi';
+import { geocodeCity, fetchWeather, fetchHourlyForecast } from '../shared/api/weatherApi';
+import type { HourlyWeather } from '../shared/api/weatherApi';
 import './SearchPage.css';
 import { SearchBar } from '../features/SearchBar';
 import { WeatherResults } from '../features/WeatherResults';
@@ -12,6 +13,7 @@ export function SearchPage() {
   const [units, setUnits] = useState<'metric' | 'imperial'>('metric');
 
   const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [hourly, setHourly] = useState<HourlyWeather[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,10 +31,12 @@ export function SearchPage() {
       setLocation({ lat: result.latitude, lon: result.longitude });
 
       const weatherData = await fetchWeather(result.latitude, result.longitude, units);
+      const hourlyData = await fetchHourlyForecast(result.latitude, result.longitude, units);
 
       await new Promise((resolve) => setTimeout(resolve, 700));
 
       setWeather(weatherData);
+      setHourly(hourlyData);
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
@@ -40,6 +44,7 @@ export function SearchPage() {
         setError('An unknown error occurred');
       }
       setWeather(null);
+      setHourly([]);
       setLocation(null);
     } finally {
       setIsLoading(false);
@@ -54,6 +59,7 @@ export function SearchPage() {
         units,
         setUnits,
         weather,
+        hourly,
         isLoading,
         error,
         search,

@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import type { HourlyWeather } from '../api/weatherApi';
 
 type Units = 'metric' | 'imperial';
 
@@ -15,6 +16,7 @@ interface SearchContextType {
   setUnits: (value: Units) => void;
 
   weather: WeatherData | null;
+  hourly: HourlyWeather[];
   isLoading: boolean;
   error: string | null;
   search: () => Promise<void>;

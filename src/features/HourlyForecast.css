@@ -38,3 +38,23 @@
   min-width: 80px;
   gap: 10px;
 }
+
+.hourly-forecast__time {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.hourly-forecast__temp {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hourly-forecast__item--now {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.hourly-forecast__item--now .hourly-forecast__time {
+  color: var(--color-text-light);
+  opacity: 0.85;
+}

@@ -20,6 +20,15 @@ interface CurrentWeather {
 
 interface WeatherResponse {
   current_weather: CurrentWeather;
+  hourly?: {
+    time: string[];
+    temperature_2m: number[];
+  };
+}
+
+export interface HourlyWeather {
+  time: string;
+  temperature: number;
 }
 
 export async function geocodeCity(city: string, signal?: AbortSignal): Promise<GeocodingResult> {
@@ -63,4 +72,32 @@ export async function fetchWeather(
   }
 
   return data.current_weather;
+}
+
+export async function fetchHourlyForecast(
+  lat: number,
+  lon: number,
+  units: 'metric' | 'imperial',
+  signal?: AbortSignal,
+): Promise<HourlyWeather[]> {
+  const tempUnit = units === 'metric' ? 'celsius' : 'fahrenheit';
+
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m&temperature_unit=${tempUnit}&forecast_days=2&timezone=auto&format=json`;
+
+  const response = await fetch(url, { signal });
+
+  if (!response.ok) {
+    throw new Error(`Hourly forecast fetch failed: ${response.status}`);
+  }
+
+  const data: WeatherResponse = await response.json();
+
+  if (!data.hourly || !data.hourly.time || !data.hourly.temperature_2m) {
+    throw new Error('Hourly forecast data is missing in the response');
+  }
+
+  return data.hourly.time.map((time, i) => ({
+    time,
+    temperature: data.hourly!.temperature_2m[i],
+  }));
 }
