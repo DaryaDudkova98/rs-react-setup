@@ -24,8 +24,6 @@ export function SavedLocations() {
         ))}
       </div>
 
-      <button className="saved-locations__add-btn">+ Add a location</button>
-
       <p className="saved-locations__hint">Save a city to revisit its forecast.</p>
     </div>
   );
