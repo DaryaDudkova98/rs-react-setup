@@ -34,7 +34,7 @@
   height: 300px;
   object-fit: contain;
   flex-shrink: 0;
-  margin-top: -50px;
+  margin-top: -25px;
 }
 
 .current-weather__label {
