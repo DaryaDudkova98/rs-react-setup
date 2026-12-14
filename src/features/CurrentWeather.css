@@ -11,8 +11,30 @@
 .current-weather__header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: 20px;
+}
+
+.current-weather__body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.current-weather__left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.current-weather__icon {
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: -50px;
 }
 
 .current-weather__label {
@@ -42,14 +64,14 @@
 .current-weather__city {
   font-size: 32px;
   font-weight: 700;
-  margin: 0 0 20px 0;
+  margin: 0;
 }
 
 .current-weather__main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .current-weather__temp {

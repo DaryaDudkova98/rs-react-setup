@@ -48,16 +48,25 @@ export function CurrentWeather() {
         </button>
       </div>
 
-      <h2 className="current-weather__city">{city}</h2>
-
-      <div className="current-weather__main">
-        <div className="current-weather__temp">
-          {Math.round(weather.temperature)}
-          {tempSymbol}
+      <div className="current-weather__body">
+        <div className="current-weather__left">
+          <h2 className="current-weather__city">{city}</h2>
+          <div className="current-weather__main">
+            <div className="current-weather__temp">
+              {Math.round(weather.temperature)}
+              {tempSymbol}
+            </div>
+          </div>
         </div>
-      </div>
 
-      <img src={iconUrl} alt="weather icon" width={80} height={80} />
+        <img
+          src={iconUrl}
+          alt="weather icon"
+          className="current-weather__icon"
+          width={160}
+          height={160}
+        />
+      </div>
 
       <div className="current-weather__details">
         <span>Wind {weather.windspeed} km/h</span>
