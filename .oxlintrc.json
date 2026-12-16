@@ -3,8 +3,7 @@
   "plugins": ["react", "typescript", "jsx-a11y", "unicorn"],
   "categories": {
     "correctness": "error",
-    "suspicious": "warn",
-    "pedantic": "warn"
+    "suspicious": "warn"
   },
   "env": {
     "browser": true,
@@ -16,6 +15,15 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off"
   },
+  "overrides": [
+    {
+      "files": ["src/test/**/*.{ts,tsx}"],
+      "rules": {
+        "max-lines-per-function": "off",
+        "require-unicode-regexp": "off"
+      }
+    }
+  ],
   "ignorePatterns": [
     "dist",
     "coverage",
