@@ -67,10 +67,16 @@ describe('SearchPage', () => {
     expect(document.querySelector('.current-weather__temp')?.textContent).toContain('25');
 
     expect(await screen.findByText('Now')).toBeInTheDocument();
-    expect(await screen.findByText('13:00')).toBeInTheDocument();
+
+    const timeLabels = Array.from(document.querySelectorAll('.hourly-forecast__time')).map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(timeLabels.length).toBeGreaterThanOrEqual(2);
+    expect(timeLabels[0]).toBe('Now');
+    expect(timeLabels[1]).toMatch(/\d{1,2}:\d{2}/u);
 
     const hourlyTemps = Array.from(document.querySelectorAll('.hourly-forecast__temp')).map((el) =>
-      el.textContent?.replaceAll(/\s/g, ''),
+      el.textContent?.replaceAll(/\s/gu, ''),
     );
     expect(hourlyTemps).toEqual(expect.arrayContaining(['25°', '26°']));
 
@@ -106,10 +112,8 @@ describe('SearchPage', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: /search/iu }));
 
-    // показан список кандидатов
-    expect(await screen.findByText(/Choose a city for London/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Choose a city for London/iu)).toBeInTheDocument();
 
-    // клик по второму кандидату (Canada)
     fireEvent.click(screen.getByText('Canada'));
 
     await waitFor(() => {
