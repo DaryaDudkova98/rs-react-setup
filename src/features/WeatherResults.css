@@ -1,0 +1,36 @@
+.components__results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  margin-top: 20px;
+}
+
+.components__results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.components__results-subTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin: 0;
+}
+
+.results-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.results-grid > *:first-child {
+  flex: 8;
+}
+
+.results-grid > *:last-child {
+  flex: 2;
+}

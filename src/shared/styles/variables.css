@@ -1,0 +1,20 @@
+:root {
+  --color-primary: #4336c7;
+  --color-primary-hover: #1a136b;
+  --color-bg-main: #f4f4fe;
+  --color-surface: #ffffff;
+  --color-surface-current: #4336c7;
+
+  --color-text-main: #17183a;
+  --color-text-muted: #555875;
+  --color-text-light: #ffffff;
+
+  --color-border: #e5e7eb;
+  --color-border-hover: #f8d0f8;
+
+  --radius-sx: 9px;
+  --radius-s: 10px;
+  --radius-md: 14px;
+  --radius-l: 22px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+}

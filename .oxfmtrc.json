@@ -12,6 +12,9 @@
     ".agents",
     ".claude",
     ".codex",
-    ".cursor"
+    ".cursor",
+    ".mcp.json",
+    "CHANGELOG.md",
+    "docs/TASK.md"
   ]
 }
