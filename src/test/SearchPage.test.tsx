@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { SearchPage } from '../pages/SearchPage';
 import { SavedLocationsProvider } from '../features/SavedLocations/SavedLocationsContext';
 import * as api from '../shared/api/weatherApi';
@@ -7,17 +7,22 @@ import * as api from '../shared/api/weatherApi';
 vi.mock('../shared/api/weatherApi', () => ({
   geocodeCity: vi.fn(),
   fetchWeather: vi.fn(),
+  fetchHourlyForecast: vi.fn(),
 }));
 
 describe('SearchPage', () => {
-  it('renders and calls API on search', async () => {
-    vi.mocked(api.geocodeCity).mockResolvedValue({
-      latitude: 10,
-      longitude: 20,
-      name: 'Test',
-      country: 'TestCountry',
-      id: 1,
-    });
+  beforeEach(() => {
+    vi.clearAllMocks();
+
+    vi.mocked(api.geocodeCity).mockResolvedValue([
+      {
+        id: 1,
+        name: 'London',
+        latitude: 10,
+        longitude: 20,
+        country: 'United Kingdom',
+      },
+    ]);
 
     vi.mocked(api.fetchWeather).mockResolvedValue({
       temperature: 25,
@@ -26,24 +31,138 @@ describe('SearchPage', () => {
       time: '2026-12-13T12:00',
     });
 
+    vi.mocked(api.fetchHourlyForecast).mockResolvedValue([
+      { time: '2026-12-13T12:00', temperature: 25 },
+      { time: '2026-12-13T13:00', temperature: 26 },
+    ]);
+  });
+
+  it('renders and calls API on search, and shows the successful result', async () => {
     render(
       <SavedLocationsProvider>
         <SearchPage />
       </SavedLocationsProvider>,
     );
 
-    const input = screen.getByPlaceholderText(/enter your name of city/iu);
-    fireEvent.change(input, { target: { value: 'London' } });
-
-    const searchBtn = screen.getByRole('button', { name: /search/iu });
-    fireEvent.click(searchBtn);
+    fireEvent.change(screen.getByPlaceholderText(/enter your name of city/iu), {
+      target: { value: 'London' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /search/iu }));
 
     await waitFor(
       () => {
-        expect(api.geocodeCity).toHaveBeenCalledWith('London');
-        expect(api.fetchWeather).toHaveBeenCalledWith(10, 20, 'metric');
+        expect(api.geocodeCity).toHaveBeenCalledWith('London', expect.any(AbortSignal));
+        expect(api.fetchWeather).toHaveBeenCalledWith(10, 20, 'metric', expect.any(AbortSignal));
+        expect(api.fetchHourlyForecast).toHaveBeenCalledWith(
+          10,
+          20,
+          'metric',
+          expect.any(AbortSignal),
+        );
       },
       { timeout: 2000 },
+    );
+
+    expect(await screen.findByText('London')).toBeInTheDocument();
+    expect(document.querySelector('.current-weather__temp')?.textContent).toContain('25');
+
+    expect(await screen.findByText('Now')).toBeInTheDocument();
+    expect(await screen.findByText('13:00')).toBeInTheDocument();
+
+    const hourlyTemps = Array.from(document.querySelectorAll('.hourly-forecast__temp')).map((el) =>
+      el.textContent?.replaceAll(/\s/g, ''),
+    );
+    expect(hourlyTemps).toEqual(expect.arrayContaining(['25°', '26°']));
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('lets the user pick a candidate when geocode returns multiple results', async () => {
+    vi.mocked(api.geocodeCity).mockResolvedValue([
+      {
+        id: 1,
+        name: 'London',
+        latitude: 51.5,
+        longitude: -0.13,
+        country: 'United Kingdom',
+      },
+      {
+        id: 2,
+        name: 'London',
+        latitude: 42.98,
+        longitude: -81.25,
+        country: 'Canada',
+      },
+    ]);
+
+    render(
+      <SavedLocationsProvider>
+        <SearchPage />
+      </SavedLocationsProvider>,
+    );
+
+    fireEvent.change(screen.getByPlaceholderText(/enter your name of city/iu), {
+      target: { value: 'London' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /search/iu }));
+
+    // показан список кандидатов
+    expect(await screen.findByText(/Choose a city for London/i)).toBeInTheDocument();
+
+    // клик по второму кандидату (Canada)
+    fireEvent.click(screen.getByText('Canada'));
+
+    await waitFor(() => {
+      expect(api.fetchWeather).toHaveBeenCalledWith(
+        42.98,
+        -81.25,
+        'metric',
+        expect.any(AbortSignal),
+      );
+    });
+
+    expect(await screen.findByText('London')).toBeInTheDocument();
+  });
+
+  it('shows a friendly error for HTTP 5xx', async () => {
+    vi.mocked(api.fetchWeather).mockRejectedValue(
+      new Error('Weather service is temporarily unavailable. Please try again later.'),
+    );
+
+    render(
+      <SavedLocationsProvider>
+        <SearchPage />
+      </SavedLocationsProvider>,
+    );
+
+    fireEvent.change(screen.getByPlaceholderText(/enter your name of city/iu), {
+      target: { value: 'London' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /search/iu }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Weather service is temporarily unavailable. Please try again later.',
+    );
+  });
+
+  it('shows the error when geocoding fails', async () => {
+    vi.mocked(api.geocodeCity).mockRejectedValue(
+      new Error('City not found. Please check the name.'),
+    );
+
+    render(
+      <SavedLocationsProvider>
+        <SearchPage />
+      </SavedLocationsProvider>,
+    );
+
+    fireEvent.change(screen.getByPlaceholderText(/enter your name of city/iu), {
+      target: { value: 'Unknown' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /search/iu }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'City not found. Please check the name.',
     );
   });
 });

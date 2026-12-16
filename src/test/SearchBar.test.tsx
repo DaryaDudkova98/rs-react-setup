@@ -15,8 +15,12 @@ describe('SearchBar', () => {
     vi.mocked(useSearchContext).mockReturnValue({
       city: '',
       setCity: mockSetCity,
+      submittedCity: '',
       units: 'metric',
       setUnits: vi.fn(),
+      candidates: [],
+      selected: null,
+      selectCandidate: vi.fn(),
       search: mockSearch,
       isLoading: false,
       error: null,

@@ -183,3 +183,50 @@
     transform: rotate(360deg);
   }
 }
+
+.search-candidates {
+  margin-top: 12px;
+}
+
+.search-candidates__hint {
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 0 0 8px;
+}
+
+.search-candidates__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.search-candidates__item {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  padding: 10px 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.search-candidates__item:hover {
+  background: #f5f5ff;
+}
+
+.search-candidates__name {
+  font-weight: 600;
+}
+
+.search-candidates__region {
+  font-size: 12px;
+  opacity: 0.7;
+}

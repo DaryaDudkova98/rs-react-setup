@@ -4,7 +4,7 @@ import { getWeatherIconUrl } from '../shared/utils/weatherCodes';
 import './CurrentWeather.css';
 
 export function CurrentWeather() {
-  const { weather, city, units, location } = useSearchContext();
+  const { weather, submittedCity, units, location } = useSearchContext();
   const { dispatch } = useSavedLocations();
 
   if (!weather) {
@@ -25,13 +25,16 @@ export function CurrentWeather() {
       type: 'ADD_LOCATION',
       payload: {
         id: Date.now().toString(),
-        name: city,
+        name: submittedCity,
         latitude: location.lat,
         longitude: location.lon,
-        units: units,
+        units,
         status: 'success',
         weather: {
-          tempC: weather.temperature,
+          temperature: {
+            value: weather.temperature,
+            unit: units === 'metric' ? 'C' : 'F',
+          },
           code: weather.weathercode,
           fetchedAt: Date.now(),
         },
@@ -44,13 +47,13 @@ export function CurrentWeather() {
       <div className="current-weather__header">
         <span className="current-weather__label">CURRENT WEATHER</span>
         <button className="current-weather__save-btn" onClick={handleSave}>
-          Saved
+          Save
         </button>
       </div>
 
       <div className="current-weather__body">
         <div className="current-weather__left">
-          <h2 className="current-weather__city">{city}</h2>
+          <h2 className="current-weather__city">{submittedCity}</h2>
           <div className="current-weather__main">
             <div className="current-weather__temp">
               {Math.round(weather.temperature)}

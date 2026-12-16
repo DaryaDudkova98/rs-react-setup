@@ -20,10 +20,13 @@ const mockLocation: SavedLocation = {
   longitude: -0.1,
   units: 'metric',
   status: 'idle',
-  weather: { tempC: 20, code: 0, fetchedAt: Date.now() },
+  weather: {
+    temperature: { value: 20, unit: 'C' },
+    code: 0,
+    fetchedAt: Date.now(),
+  },
 };
 
-// БЛОК 1: Проверка кнопок
 describe('SavedLocationCard - actions', () => {
   it('renders location info and calls dispatch on remove', () => {
     const mockDispatch = vi.fn();
@@ -35,7 +38,7 @@ describe('SavedLocationCard - actions', () => {
     render(<SavedLocationCard location={mockLocation} />);
 
     expect(screen.getByText('London')).toBeInTheDocument();
-    expect(screen.getByText('20°')).toBeInTheDocument();
+    expect(screen.getByText('20°C')).toBeInTheDocument();
 
     const removeBtn = screen.getByRole('button', { name: /remove location/iu });
     fireEvent.click(removeBtn);
@@ -65,7 +68,6 @@ describe('SavedLocationCard - actions', () => {
   });
 });
 
-// БЛОК 2: Проверка useEffect с API
 describe('SavedLocationCard - API integration', () => {
   it('fetches weather when status is loading', async () => {
     const mockDispatch = vi.fn();
@@ -91,6 +93,9 @@ describe('SavedLocationCard - API integration', () => {
         payload: expect.objectContaining({
           id: '1',
           status: 'success',
+          weather: expect.objectContaining({
+            temperature: { value: 15, unit: 'C' },
+          }),
         }),
       });
     });

@@ -5,7 +5,19 @@ import searchIcon from '../shared/assets/img/icon-search.svg';
 import clearIcon from '../shared/assets/img/clear-search.svg';
 
 export function SearchBar() {
-  const { city, setCity, units, setUnits, search, isLoading, error } = useSearchContext();
+  const {
+    city,
+    setCity,
+    units,
+    setUnits,
+    search,
+    isLoading,
+    error,
+    candidates,
+    selected,
+    selectCandidate,
+    submittedCity,
+  } = useSearchContext();
 
   return (
     <div className="search">
@@ -57,6 +69,35 @@ export function SearchBar() {
         </div>
       </form>
 
+      {candidates.length > 0 && (
+        <div className="search-candidates">
+          <p className="search-candidates__hint">Choose a city for {submittedCity}:</p>
+          <ul className="search-candidates__list">
+            {candidates.map((c) => (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  className="search-candidates__item"
+                  onClick={() => selectCandidate(c)}
+                >
+                  <span className="search-candidates__name">{c.name}</span>
+                  <span className="search-candidates__region">
+                    {[c.admin1, c.country].filter(Boolean).join(', ')}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {selected && (
+        <p className="search-selected" style={{ marginTop: '10px', fontSize: '13px' }}>
+          Selected: {selected.name}
+          {selected.country ? `, ${selected.country}` : ''}
+        </p>
+      )}
+
       {isLoading && (
         <div className="loader-wrapper">
           <span className="loader"></span>
@@ -64,7 +105,7 @@ export function SearchBar() {
       )}
 
       {error && (
-        <p className="search-error" style={{ marginTop: '10px', color: 'red' }}>
+        <p className="search-error" style={{ marginTop: '10px', color: 'red' }} role="alert">
           {error}
         </p>
       )}

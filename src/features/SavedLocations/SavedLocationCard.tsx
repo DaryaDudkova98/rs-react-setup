@@ -31,7 +31,10 @@ export function SavedLocationCard({ location }: Props) {
             id: location.id,
             status: 'success',
             weather: {
-              tempC: weatherData.temperature,
+              temperature: {
+                value: weatherData.temperature,
+                unit: location.units === 'imperial' ? 'F' : 'C',
+              },
               code: weatherData.weathercode,
               fetchedAt: Date.now(),
             },
@@ -45,7 +48,7 @@ export function SavedLocationCard({ location }: Props) {
           payload: {
             id: location.id,
             status: 'error',
-            error: 'Failed to fetch',
+            error: 'Could not refresh the weather. Please try again later.',
           },
         });
       }
@@ -73,6 +76,24 @@ export function SavedLocationCard({ location }: Props) {
     dispatch({ type: 'START_REFETCH', payload: location.id });
   };
 
+  const renderTemperature = () => {
+    const w = location.weather as
+      | {
+          temperature?: { value: number; unit: 'C' | 'F' };
+          tempC?: number;
+        }
+      | undefined;
+
+    if (!w) return null;
+
+    const value = w.temperature?.value ?? w.tempC;
+    if (typeof value !== 'number' || Number.isNaN(value)) return null;
+
+    const unit = w.temperature?.unit ?? (location.units === 'imperial' ? 'F' : 'C');
+
+    return `${Math.round(value)}°${unit}`;
+  };
+
   return (
     <div className="saved-location-card">
       <div className="saved-location-card__main">
@@ -85,7 +106,7 @@ export function SavedLocationCard({ location }: Props) {
 
         <div className="saved-location-card__actions">
           {location.weather && (
-            <span className="saved-location-card__temp">{Math.round(location.weather.tempC)}°</span>
+            <span className="saved-location-card__temp">{renderTemperature()}</span>
           )}
 
           <button

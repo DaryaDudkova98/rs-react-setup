@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { HourlyWeather } from '../api/weatherApi';
+import type { HourlyWeather, GeocodingResult } from '../api/weatherApi';
 
 type Units = 'metric' | 'imperial';
 
@@ -12,14 +12,19 @@ export interface WeatherData {
 interface SearchContextType {
   city: string;
   setCity: (value: string) => void;
+  submittedCity: string;
   units: Units;
   setUnits: (value: Units) => void;
+
+  candidates: GeocodingResult[];
+  selected: GeocodingResult | null;
+  selectCandidate: (candidate: GeocodingResult) => void;
 
   weather: WeatherData | null;
   hourly: HourlyWeather[];
   isLoading: boolean;
   error: string | null;
-  search: () => Promise<void>;
+  search: () => void;
 
   location: { lat: number; lon: number } | null;
 }

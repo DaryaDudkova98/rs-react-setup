@@ -7,20 +7,26 @@ vi.mock('../shared/context/SearchContext', () => ({
   useSearchContext: vi.fn(),
 }));
 
+const baseContext = {
+  city: '',
+  setCity: vi.fn(),
+  submittedCity: '',
+  units: 'metric' as const,
+  setUnits: vi.fn(),
+  candidates: [],
+  selected: null,
+  selectCandidate: vi.fn(),
+  search: vi.fn(),
+  isLoading: false,
+  error: null,
+  weather: null,
+  hourly: [],
+  location: null,
+};
+
 describe('HourlyForecast', () => {
   it('shows fallback when there is no data', () => {
-    vi.mocked(useSearchContext).mockReturnValue({
-      city: '',
-      setCity: vi.fn(),
-      units: 'metric',
-      setUnits: vi.fn(),
-      search: vi.fn(),
-      isLoading: false,
-      error: null,
-      weather: null,
-      hourly: [],
-      location: null,
-    });
+    vi.mocked(useSearchContext).mockReturnValue({ ...baseContext });
 
     render(<HourlyForecast />);
 
@@ -39,16 +45,10 @@ describe('HourlyForecast', () => {
     ];
 
     vi.mocked(useSearchContext).mockReturnValue({
+      ...baseContext,
       city: 'London',
-      setCity: vi.fn(),
-      units: 'metric',
-      setUnits: vi.fn(),
-      search: vi.fn(),
-      isLoading: false,
-      error: null,
-      weather: null,
+      submittedCity: 'London',
       hourly,
-      location: null,
     });
 
     render(<HourlyForecast />);
