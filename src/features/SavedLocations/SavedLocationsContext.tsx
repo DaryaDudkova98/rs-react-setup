@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef } from 'react';
 import { savedLocationsReducer } from './savedLocationsReducer';
 import type { SavedLocation, Action, Units } from './savedLocationsReducer';
 import { useLocalStorage } from '../../shared/hooks/useLocalStorage';
@@ -62,16 +62,21 @@ export function SavedLocationsProvider({ children }: { children: React.ReactNode
     [],
   );
 
+  const migratedRef = useRef(false);
+
   useEffect(() => {
+    if (migratedRef.current) return;
+    migratedRef.current = true;
+
     const hasLegacy = locations.some((l) => l.weather && !('temperature' in l.weather));
     if (!hasLegacy) return;
 
-    const migrated = locations.map(normalizeLocation).filter(Boolean) as SavedLocation[];
+    const migrated = locations.map((l) => normalizeLocation(l)).filter(Boolean) as SavedLocation[];
 
     dispatch({ type: 'REPLACE_LOCATIONS', payload: migrated });
-  }, []);
+  }, [locations, dispatch]);
 
-  const value = useMemo(() => ({ locations, dispatch }), [locations]);
+  const value = useMemo(() => ({ locations, dispatch }), [locations, dispatch]);
 
   return <SavedLocationsContext.Provider value={value}>{children}</SavedLocationsContext.Provider>;
 }
