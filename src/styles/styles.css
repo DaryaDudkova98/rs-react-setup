@@ -1,0 +1,43 @@
+@import './reset.css';
+@import './variables.css';
+@import '../layout/background.css';
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: 1220px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 16, 9, 0.92);
+  box-shadow:
+    0 0 60px rgba(166, 255, 0, 0.1),
+    0 0 90px rgba(255, 138, 0, 0.07),
+    inset 0 0 120px rgba(0, 0, 0, 0.5);
+}
+
+.page::before,
+.page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--lime), var(--cyan), var(--magenta), var(--orange));
+  box-shadow: 0 0 12px rgba(166, 255, 0, 0.5);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.page::before {
+  left: 0;
+}
+
+.page::after {
+  right: 0;
+}
+
+.page main {
+  flex: 1;
+}
