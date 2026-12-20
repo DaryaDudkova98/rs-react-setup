@@ -82,3 +82,14 @@ test('app loads catalog, searches, paginates, opens detail, and navigates to abo
   await expect(courseLink).toBeVisible();
   await expect(courseLink).toHaveAttribute('target', '_blank');
 });
+
+test('unknown route renders 404 page and links back to catalog', async ({ page }) => {
+  await mockCharacterApi(page);
+
+  await page.goto('/non-existent-portal');
+  await expect(page.getByRole('heading', { name: /character not found/iu })).toBeVisible();
+
+  await page.getByRole('link', { name: /back to catalog/iu }).click();
+  await expect(page).toHaveURL(/\/catalog$/u);
+  await expect(page.getByRole('link', { name: /character page 1/iu })).toBeVisible();
+});

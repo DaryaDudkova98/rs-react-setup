@@ -66,6 +66,15 @@
   padding: 8px 30px 26px;
 }
 
+.dossier__body .not-found {
+  min-height: 220px;
+  padding: 12px;
+}
+
+.dossier__body .not-found__code {
+  font-size: 72px;
+}
+
 .dossier__loading {
   height: 200px;
   display: flex;
