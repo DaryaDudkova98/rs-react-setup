@@ -78,3 +78,22 @@
 - **Decision & justification:** Enter + SCAN button (no debounce) — the user decides when to search. Search in the `?search=` query; on search change, the page resets to 1 in the URL. Loading — `return null` (as now).
 - **Concepts explained:** URL sync via `setSearchParams`, resetting the page on search.
 - **TODO:** Implement the search console markup + CSS; verify page reset + URL update.
+
+## 2026-12-20 — Feature 4: detail Outlet end-to-end
+
+- Did: Finalized all decisions for the detail Outlet: placement, open/close navigation, router mode re-check, loading state model, and spinner test. Declarative mode kept; the Outlet is a bottom panel sliding up above the footer; closing returns to /catalog?page=…&search=…; detail loading lives in a custom hook; the spinner is tied to the request state and tested in RTL.
+- Options considered:
+  - Placement: fixed panel over the footer (bottom: 0) vs panel above the footer (bottom: footer height, footer stays visible) vs centered modal / separate page. Criteria: what the reference shows, whether the footer stays visible, z-index and scroll behavior, how it is tested via E2E on user-visible behavior.
+  - Open/close navigation: (A) click → /catalog/:id with query kept, close → /catalog?page=…&search=…; (B) click → /catalog/:id?page=…&search=…, close → navigate(-1); (C) click → /catalog/:id without query, close → /catalog with reset. Criteria: direct entry on /catalog/42 without history, shareable link to the list after close, returning to the same page after paginating, consistency with "URL as source of truth".
+  - Router mode re-check: declarative (BrowserRouter, fetch in component/hook) vs data mode (createBrowserRouter + loader, useNavigation/navigation.location). Criteria: app size, where loading/error is handled, testability (mock fetch vs loader), consistency with already logged decisions (List with useSearchParams, NotFound in place, vi.mock, list data in List), cost of rewriting.
+  - Loading state model: local useState + useEffect in Detail vs custom hook useCharacter(id) vs shared hook with List. Criteria: reuse, testability, Detail staying thin, consistency with "list data in List, full description via a separate request".
+  - Spinner test: RTL with a manually resolved promise vs E2E (page.route with network delay) vs both. Criteria: what each level verifies, stability, speed.
+  - Reading: docs/router.md → nested routes and <Outlet />, useNavigate, useSearchParams, useParams, hooks; docs/README.md → Vitest/RTL.
+- Decision & justification:
+  - Placement: bottom panel sliding up above the footer, footer stays visible (bottom: footer height).
+  - Open/close navigation: A — "the URL shows page + selected item, as the task requires; on open we show page + selected item, on close we return to the same page." Option B re-checked and rejected: "a user may open /catalog/42 directly; with navigate(-1) closing would take them, for example, to the browser's search page; A always returns to the catalog with the same page/search."
+  - Router mode: declarative kept — "for a small app loaders are not needed; loading/error is better in a hook; mocking fetch is what vi.mock already does." Switching to data mode would have rewritten the router, List, Detail and tests without a task-level benefit.
+  - Loading state model: custom hook useCharacter(id) — "better to move it into a hook."
+  - Spinner test: RTL with a manually resolved promise — "A".
+- Concepts explained: <Outlet /> as a placeholder for child routes; fixed positioning offset by footer height; why the footer stays in the flow; navigate with a path vs navigate(-1) (history dependency, unsafe for direct-entry links); keeping list state in query params across detail open/close; URL as source of truth; declarative vs data mode; useNavigation / navigation.location only reflect router navigation (loaders/actions), not component fetch; the spinner is tied to the request state — isLoading is set before fetch and cleared in then/catch/finally, not to an artificial delay; how a reviewer verifies a loading indicator — code review, RTL with a controllable promise, demo with DevTools throttling; custom hook as a reusable loading/error boundary for one resource; controllable promise in RTL to observe the spinner before resolution; RTL vs E2E — what each level is for.
+- TODO: Implement useCharacter(id), Detail with the Outlet above the footer, open/close navigation (A), RTL spinner test.

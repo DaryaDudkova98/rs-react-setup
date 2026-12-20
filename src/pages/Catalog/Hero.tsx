@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router-dom';
 import type { Character } from '../../api/types';
 import './hero.css';
 
@@ -8,7 +9,36 @@ type HeroProps = {
   totalPages: number;
 };
 
+function statusClass(status: Character['status']): string {
+  if (status === 'Alive') return 'alive';
+  if (status === 'Dead') return 'dead';
+  return 'unknown';
+}
+
+function FeaturedCard({ featured, search }: { featured: Character; search: string }) {
+  return (
+    <div className="catalog-hero__featured">
+      <div className="catalog-hero__featured-tag">◈ FEATURED SPECIMEN</div>
+      <div className="catalog-hero__featured-ring">
+        <div className="catalog-hero__featured-inner">
+          <img src={featured.image} alt={featured.name} />
+        </div>
+      </div>
+      <div className="catalog-hero__featured-name">{featured.name}</div>
+      <div className="catalog-hero__featured-meta">
+        <span className={`status-dot status-dot--${statusClass(featured.status)}`} />
+        {featured.status} · {featured.species}
+      </div>
+      <Link to={`/catalog/${featured.id}${search}`} className="catalog-hero__featured-btn">
+        OPEN DOSSIER →
+      </Link>
+    </div>
+  );
+}
+
 export function Hero({ featured, loadedCount, totalCount, totalPages }: HeroProps) {
+  const { search } = useLocation();
+
   return (
     <section className="catalog-hero">
       <div className="catalog-hero__left">
@@ -38,29 +68,7 @@ export function Hero({ featured, loadedCount, totalCount, totalPages }: HeroProp
           </div>
         </div>
       </div>
-
-      <div className="catalog-hero__featured">
-        <div className="catalog-hero__featured-tag">◈ FEATURED SPECIMEN</div>
-        <div className="catalog-hero__featured-ring">
-          <div className="catalog-hero__featured-inner">
-            <img src={featured.image} alt={featured.name} />
-          </div>
-        </div>
-        <div className="catalog-hero__featured-name">{featured.name}</div>
-        <div className="catalog-hero__featured-meta">
-          <span className={`status-dot status-dot--${statusClass(featured.status)}`} />
-          {featured.status} · {featured.species}
-        </div>
-        <button type="button" className="catalog-hero__featured-btn">
-          OPEN DOSSIER →
-        </button>
-      </div>
+      <FeaturedCard featured={featured} search={search} />
     </section>
   );
-}
-
-function statusClass(status: Character['status']): string {
-  if (status === 'Alive') return 'alive';
-  if (status === 'Dead') return 'dead';
-  return 'unknown';
 }

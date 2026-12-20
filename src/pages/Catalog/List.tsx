@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, Link, useLocation, useParams } from 'react-router-dom';
 import { useCharacters } from '../../hooks/useCharacters';
 import type { Character } from '../../api/types';
 import { Hero } from './Hero';
@@ -14,9 +14,18 @@ function statusClass(status: Character['status']): string {
   return 'unknown';
 }
 
-function CharacterCard({ character }: { character: Character }) {
+type CharacterCardProps = {
+  character: Character;
+  isSelected: boolean;
+  searchQuery: string;
+};
+
+function CharacterCard({ character, isSelected, searchQuery }: CharacterCardProps) {
   return (
-    <Link to={`/catalog/${character.id}`} className="catalog__card">
+    <Link
+      to={`/catalog/${character.id}${searchQuery}`}
+      className={`catalog__card${isSelected ? ' catalog__card--selected' : ''}`}
+    >
       <div className="catalog__card-avatar">
         <img src={character.image} alt={character.name} />
       </div>
@@ -61,6 +70,8 @@ function useCatalogParams() {
 
 export function List() {
   const { page, search, handlePageChange, handleSearch } = useCatalogParams();
+  const { search: rawSearch } = useLocation();
+  const { id: selectedId } = useParams();
   const [randomSeed] = useState(() => Math.random());
   const { data, loading, error } = useCharacters(page, search);
 
@@ -81,7 +92,12 @@ export function List() {
       <Search key={search} value={search} onSearch={handleSearch} />
       <div className="catalog__grid">
         {data.results.map((character) => (
-          <CharacterCard key={character.id} character={character} />
+          <CharacterCard
+            key={character.id}
+            character={character}
+            isSelected={String(character.id) === selectedId}
+            searchQuery={rawSearch}
+          />
         ))}
       </div>
       <Pagination currentPage={page} totalPages={data.info.pages} onPageChange={handlePageChange} />
