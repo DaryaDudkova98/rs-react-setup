@@ -1,0 +1,144 @@
+.catalog {
+  padding: 34px;
+}
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.catalog__card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--panel);
+  border: 3px solid #000;
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    0 6px 0 #000,
+    0 14px 30px rgba(0, 0, 0, 0.45);
+  transition: 0.18s;
+}
+
+.catalog__card:hover {
+  transform: translateX(6px);
+  border-color: var(--lime);
+  box-shadow:
+    0 0 0 1px var(--lime),
+    0 0 24px rgba(166, 255, 0, 0.35),
+    0 6px 0 #000;
+}
+
+.catalog__card-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+  border: 3px solid #000;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 50% 40%, #1e2a12, #0a0a05);
+}
+
+.catalog__card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.catalog__card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog__card-name {
+  font-weight: 900;
+  font-size: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catalog__card-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 6px;
+}
+
+.catalog__card-species {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+  border: 2px solid rgba(0, 240, 255, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.catalog__card-episodes {
+  width: 64px;
+  flex-shrink: 0;
+  text-align: center;
+  background: #0d120a;
+  border: 2px solid #26301b;
+  border-radius: 10px;
+  padding: 10px 6px;
+}
+
+.catalog__card-episodes b {
+  display: block;
+  font-family: 'Bungee', sans-serif;
+  font-size: 20px;
+  color: var(--lime);
+}
+
+.catalog__card-episodes span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--dim);
+}
+
+.catalog__card-arrow {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  color: var(--lime);
+  opacity: 0;
+  transition: 0.18s;
+  font-weight: 900;
+}
+
+.catalog__card:hover .catalog__card-arrow {
+  opacity: 1;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot--alive {
+  background: var(--lime);
+  box-shadow: 0 0 8px var(--lime);
+}
+
+.status-dot--dead {
+  background: var(--magenta);
+  box-shadow: 0 0 8px var(--magenta);
+}
+
+.status-dot--unknown {
+  background: #8a8f82;
+}

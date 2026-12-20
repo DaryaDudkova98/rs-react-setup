@@ -1,7 +1,90 @@
-export function List() {
+import { useState } from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
+import { useCharacters } from '../../hooks/useCharacters';
+import type { Character } from '../../api/types';
+import { Hero } from './Hero';
+import { Search } from './Search';
+import { Pagination } from './Pagination';
+import { NotFound } from '../NotFound/NotFound';
+import './list.css';
+
+function statusClass(status: Character['status']): string {
+  if (status === 'Alive') return 'alive';
+  if (status === 'Dead') return 'dead';
+  return 'unknown';
+}
+
+function CharacterCard({ character }: { character: Character }) {
   return (
-    <div>
-      <h1>list</h1>
+    <Link to={`/catalog/${character.id}`} className="catalog__card">
+      <div className="catalog__card-avatar">
+        <img src={character.image} alt={character.name} />
+      </div>
+      <div className="catalog__card-info">
+        <div className="catalog__card-name">{character.name}</div>
+        <div className="catalog__card-status">
+          <span className={`status-dot status-dot--${statusClass(character.status)}`} />
+          {character.status}
+        </div>
+        <span className="catalog__card-species">{character.species}</span>
+      </div>
+      <div className="catalog__card-episodes">
+        <b>{character.episode.length}</b>
+        <span>EPISODES</span>
+      </div>
+      <span className="catalog__card-arrow">▸</span>
+    </Link>
+  );
+}
+
+function useCatalogParams() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const page = Number(searchParams.get('page') ?? '1');
+  const search = searchParams.get('search') ?? '';
+
+  const handlePageChange = (nextPage: number) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('page', String(nextPage));
+    setSearchParams(params);
+  };
+
+  const handleSearch = (query: string) => {
+    const params = new URLSearchParams(searchParams);
+    if (query) params.set('search', query);
+    else params.delete('search');
+    params.set('page', '1');
+    setSearchParams(params);
+  };
+
+  return { page, search, handlePageChange, handleSearch };
+}
+
+export function List() {
+  const { page, search, handlePageChange, handleSearch } = useCatalogParams();
+  const [randomSeed] = useState(() => Math.random());
+  const { data, loading, error } = useCharacters(page, search);
+
+  if (error || loading || !data || data.results.length === 0) {
+    return error ? <NotFound /> : null;
+  }
+
+  const featured = data.results[Math.floor(randomSeed * data.results.length)];
+
+  return (
+    <div className="catalog">
+      <Hero
+        featured={featured}
+        loadedCount={data.results.length}
+        totalCount={data.info.count}
+        totalPages={data.info.pages}
+      />
+      <Search key={search} value={search} onSearch={handleSearch} />
+      <div className="catalog__grid">
+        {data.results.map((character) => (
+          <CharacterCard key={character.id} character={character} />
+        ))}
+      </div>
+      <Pagination currentPage={page} totalPages={data.info.pages} onPageChange={handlePageChange} />
     </div>
   );
 }

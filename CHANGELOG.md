@@ -46,3 +46,35 @@
 - **Decision & justification:** Unknown URLs are caught by `path="*"` inside the shared `Layout`; data-loading errors keep the current URL and render `NotFound` in place — in `List` for a list error, in `Detail` (inside `<Outlet />`) for a detail error, with the list staying on screen. `/` leads to the catalog. `about` is `/about`. `catalog` is the parent route: `CatalogLayout` renders `List` + `<Outlet />`, and `/catalog/:id` renders `Detail` in the `<Outlet />` (variant A). Justification (student's words): "чтобы лишний раз не отрисовывать страницу и была возможность вернуться к предыдущему варианту" — keeping the URL and localizing the error avoids re-rendering the whole page and lets the user go back to the previous view.
 - **Concepts explained:** 404 (unknown URL via `path="*"`) vs data-loading error state; localizing an error in the component that fetched the data; `<Outlet />` as a placeholder for child routes; master-detail via nested layout; URL as source of truth.
 - **TODO:** Implement the router and layout: `Layout`, `CatalogLayout`, `List`, `Detail`, `About`, `NotFound`; wire up routes.
+
+## 2026-12-19 — Catalog list: data, pagination, search
+
+- **Did:** Decided how the catalog list reads/writes URL state and fetches data.
+- **Options considered:** URL state via `useSearchParams` vs `useLocation`+`URLSearchParams` vs `useState`+`useEffect`; URL updates via `setSearchParams` vs `navigate`; search via debounce/Enter; data state in component `useState` vs custom hook; NotFound on error in place (already decided); list layout: full reference (hero + search + grid + pagination) vs minimal.
+- **Decision & justification:** (1) `useSearchParams` — keeps URL as the source of truth and stays reactive to back/forward; (2) `setSearchParams` — built-in way to update query params; (3) search with debounce + Enter (as in reference), and changing search resets `page` to 1; (4) data fetching state (data/loading/error) moved to a custom hook — reusable and keeps `List` clean; (5) on load error, `NotFound` renders in place, URL stays (as decided earlier); (6) full reference layout for the list (hero, search console, card grid, pagination) — do it now.
+- **Concepts explained:** `useSearchParams` and syncing URL ↔ state; `setSearchParams` vs `navigate`; debounce; custom hook for data fetching; URL as single source of truth.
+- **TODO:** Implement API types, fetch hook, `List` with pagination/search synced to URL.
+
+## 2026-12-19 — Pagination component
+
+- **Did:** Finalized the Pagination component API.
+- **Options considered:** Controlled (props `currentPage`/`totalPages`/`onPageChange`) vs reading/writing URL via `useSearchParams`.
+- **Decision & justification:** Controlled — so the component doesn't depend on the router and is easy to test; URL logic lives in one place — `List`.
+- **Concepts explained:** controlled component pattern, single responsibility.
+- **TODO:** Write `Pagination.tsx` in `src/pages/Catalog/`, then `List` with `useSearchParams` + `useCharacters`.
+
+## 2026-12-19 — Catalog hero section
+
+- **Did:** Added the hero section to the catalog list (left part + featured card).
+- **Options considered:** Left part only (kicker, title, subtitle, stats) vs full hero (left + featured card); featured — random from `data.results` vs fixed vs separate request; featured button — clickable vs not yet; stats — 2 blocks vs 3 blocks (SPECIMENS / TOTAL / PAGES); class names — reference vs renamed BEM-like.
+- **Decision & justification:** Full hero (left part + featured). Featured — random character from `data.results`; its button is not clickable yet (will become clickable when the detail modal is added). Stats — three blocks: `SPECIMENS` (data.results.length — on the page), `TOTAL` (data.info.count — total), `PAGES` (data.info.pages — total pages). Classes renamed (BEM-like).
+- **Concepts explained:** hero section, featured card, stats from API data, BEM naming.
+- **TODO:** Implement hero markup + CSS in `list.css`; search next.
+
+## 2026-12-19 — Catalog search
+
+- **Did:** Added the search console to the catalog list (Enter + SCAN button), synced with the URL.
+- **Options considered:** debounce vs Enter-only vs Enter+SCAN; reset `page=1` vs remove `page`.
+- **Decision & justification:** Enter + SCAN button (no debounce) — the user decides when to search. Search in the `?search=` query; on search change, the page resets to 1 in the URL. Loading — `return null` (as now).
+- **Concepts explained:** URL sync via `setSearchParams`, resetting the page on search.
+- **TODO:** Implement the search console markup + CSS; verify page reset + URL update.

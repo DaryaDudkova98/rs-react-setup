@@ -4,6 +4,7 @@ import { App } from '../App';
 describe('App', () => {
   it('renders catalog on start', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /cataloglayout/iu })).toBeInTheDocument();
+    const catalogLink = screen.getByRole('link', { name: /catalog/iu });
+    expect(catalogLink).toHaveAttribute('aria-current', 'page');
   });
 });
