@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const createMockCharacter = (id: number, name: string) => ({
   id,
@@ -19,7 +19,7 @@ const createMockResponse = (page: number, name = '') => ({
   ],
 });
 
-test('app loads catalog, searches, paginates, and opens/closes detail', async ({ page }) => {
+async function mockCharacterApi(page: Page) {
   await page.route('**/api/character**', async (route) => {
     const url = new URL(route.request().url());
     const detailMatch = url.pathname.match(/\/api\/character\/(\d+)$/u);
@@ -43,6 +43,12 @@ test('app loads catalog, searches, paginates, and opens/closes detail', async ({
       body: JSON.stringify(createMockResponse(currentPage, searchName)),
     });
   });
+}
+
+test('app loads catalog, searches, paginates, opens detail, and navigates to about', async ({
+  page,
+}) => {
+  await mockCharacterApi(page);
 
   await page.goto('/');
   await expect(page).toHaveURL(/\/catalog/u);
@@ -67,4 +73,12 @@ test('app loads catalog, searches, paginates, and opens/closes detail', async ({
   await expect(page).toHaveURL(/search=Rick/u);
   await expect(page).toHaveURL(/page=1/u);
   await expect(page.getByRole('link', { name: /rick sanchez/iu })).toBeVisible();
+
+  await page.getByRole('link', { name: /^about$/iu }).click();
+  await expect(page).toHaveURL(/\/about$/u);
+  await expect(page.getByRole('heading', { name: /darya dudkova/iu })).toBeVisible();
+
+  const courseLink = page.getByRole('link', { name: /rs school react course/iu });
+  await expect(courseLink).toBeVisible();
+  await expect(courseLink).toHaveAttribute('target', '_blank');
 });
