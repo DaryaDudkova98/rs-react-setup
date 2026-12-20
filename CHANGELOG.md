@@ -127,3 +127,17 @@
   - _Organization:_ split by feature (B) to stay within `oxlint` `max-lines-per-function` limits and keep failure diagnostics clear.
 - **Concepts explained:** `MemoryRouter` with `initialEntries` for testing URL params and query strings; controllable promises in RTL (`<output>` / `role="status"`) to test async loading indicators; mocking `fetch` vs mocking API modules to cover both UI components and `src/api/characters.ts` error/success branches; v8 coverage thresholds (statements, branches, functions, lines).
 - **TODO:** Write unit tests in `src/test/`, run `pnpm coverage` to verify all thresholds pass, and confirm `CI / check` is green.
+
+## 2026-12-20 — Feature 9: End-to-end tests (Playwright)
+
+- **Did:** Finalized the Playwright E2E test suite in `e2e/` covering all critical user journeys against the production build (`pnpm build && pnpm preview`): catalog startup, URL-synced pagination, opening and closing the detail dossier panel (`<Outlet />`), search resetting to page 1, About navigation, and 404 fallback behavior.
+- **Options considered:**
+  - _Network handling in E2E:_ **(A)** `page.route('**/api/character**', ...)` with deterministic mock payloads vs **(B)** hitting the live Rick & Morty API over the internet.
+  - _Target server:_ **(A)** built production bundle (`vite preview` via Playwright `webServer`) vs **(B)** dev server (`vite`).
+  - _Spec structure:_ **(A)** replacing the template smoke test in `e2e/example.spec.ts` with comprehensive user-journey specs vs **(B)** keeping a separate smoke file alongside multiple spec files.
+- **Decision & justification:**
+  - _Network:_ `page.route` interception (A) — eliminates external network flakiness and rate-limit failures in CI while verifying real browser fetch requests, URL updates, and DOM rendering end-to-end.
+  - _Target server:_ built production bundle (`tsc --noEmit && vite build` + `vite preview`, A) — directly fulfills the task requirement to test the built app headlessly and verifies SPA routing fallback on direct routes like `/non-existent-portal`.
+  - _Spec structure:_ expanded `e2e/example.spec.ts` (A) into focused user-journey tests (catalog/pagination/detail/search/about flow + 404 flow) to stay within `oxlint` `max-lines-per-function` limits.
+- **Concepts explained:** E2E testing against a production build (`vite preview`) vs dev server; intercepting network traffic in Playwright with `page.route`; verifying URL state (`toHaveURL`) and user-visible accessibility roles (`getByRole`) across full browser navigation; headless CI execution.
+- **TODO:** Verify `pnpm e2e` passes locally and in GitHub Actions (`CI / e2e`) across the final PR commit.
