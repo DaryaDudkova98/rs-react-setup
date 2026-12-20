@@ -113,3 +113,17 @@
 - **Decision & justification:** Content — extended (B), as in the reference: large 404, heading, message, `BACK TO CATALOG` button. Back control — fixed route `/catalog` via `<Link>` (A): "simpler to always go to the catalog"; the hybrid was re-considered and rejected because detecting "is there history" is non-trivial and imprecise.
 - **Concepts explained:** Unknown URL via `path="*"` vs data-loading error rendered in place; "clear message" and "link back to the app" as the task's minimum; why the word "link" in the task suggests `<Link>` rather than `navigate(-1)`; why `window.history.length > 1` does not reliably mean "came from inside the app"; consistency with the detail close choice.
 - **TODO:** Decide how "works on localhost" is verified (dev vs preview/build, SPA fallback for deploy); tests for 404 — deferred by student
+
+## 2026-12-20 — Feature 8: Unit tests and coverage strategy
+
+- **Did:** Finalized the Vitest + React Testing Library (RTL) unit/integration testing plan covering routing, pagination, search, detail view (`<Outlet />` + spinner), About, and 404 pages, meeting the project coverage thresholds (≥80% statements/lines, ≥50% branches/functions).
+- **Options considered:**
+  - _Mocking strategy:_ **(A)** `vi.spyOn(globalThis, 'fetch')` vs **(B)** `vi.mock('../api/characters')` + `vi.spyOn` for API module unit tests vs **(C)** MSW (Mock Service Worker).
+  - _Router wrapper in tests:_ **(A)** `MemoryRouter` with `initialEntries` per test suite vs **(B)** rendering full `<App />` (`BrowserRouter`) with `window.history.pushState`.
+  - _Test organization:_ **(A)** single monolithic `App.test.tsx` vs **(B)** feature-focused test files (`App.test.tsx`, `Catalog.test.tsx`, `Detail.test.tsx`, `characters.test.ts`).
+- **Decision & justification:**
+  - _Mocking:_ `vi.spyOn` / `vi.mock` on the API layer (and `fetch` in `characters.test.ts`) — lightweight, zero extra dependencies, already aligned with the 2026-12-16 decision, and allows controllable promises to assert loading spinners before resolution.
+  - _Router:_ `MemoryRouter` for isolated route/parameter/query assertions (`Detail`, `NotFound`, `About`, pagination, search) and `<App />` smoke test for top-level navigation.
+  - _Organization:_ split by feature (B) to stay within `oxlint` `max-lines-per-function` limits and keep failure diagnostics clear.
+- **Concepts explained:** `MemoryRouter` with `initialEntries` for testing URL params and query strings; controllable promises in RTL (`<output>` / `role="status"`) to test async loading indicators; mocking `fetch` vs mocking API modules to cover both UI components and `src/api/characters.ts` error/success branches; v8 coverage thresholds (statements, branches, functions, lines).
+- **TODO:** Write unit tests in `src/test/`, run `pnpm coverage` to verify all thresholds pass, and confirm `CI / check` is green.
