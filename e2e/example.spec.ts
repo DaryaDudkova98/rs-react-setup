@@ -90,6 +90,6 @@ test('unknown route renders 404 page and links back to catalog', async ({ page }
   await expect(page.getByRole('heading', { name: /character not found/iu })).toBeVisible();
 
   await page.getByRole('link', { name: /back to catalog/iu }).click();
-  await expect(page).toHaveURL(/\/catalog$/u);
+  await expect(page).toHaveURL(/\/catalog\?page=1$/u);
   await expect(page.getByRole('link', { name: /character page 1/iu })).toBeVisible();
 });

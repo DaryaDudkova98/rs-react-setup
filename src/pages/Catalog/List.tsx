@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams, Link, useLocation, useParams } from 'react-router-dom';
 import { useCharacters } from '../../hooks/useCharacters';
 import type { Character } from '../../api/types';
@@ -47,8 +47,17 @@ function CharacterCard({ character, isSelected, searchQuery }: CharacterCardProp
 
 function useCatalogParams() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const page = Number(searchParams.get('page') ?? '1');
+  const rawPage = searchParams.get('page');
+  const page = Number(rawPage ?? '1');
   const search = searchParams.get('search') ?? '';
+
+  useEffect(() => {
+    if (!rawPage) {
+      const params = new URLSearchParams(searchParams);
+      params.set('page', '1');
+      setSearchParams(params, { replace: true });
+    }
+  }, [rawPage, searchParams, setSearchParams]);
 
   const handlePageChange = (nextPage: number) => {
     const params = new URLSearchParams(searchParams);
