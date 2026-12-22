@@ -1,0 +1,246 @@
+.dossier {
+  position: sticky;
+  bottom: 124px;
+  width: 100%;
+  margin-top: 24px;
+  z-index: 50;
+  background: #10150b;
+  color: var(--ink);
+  border: 3px solid #000;
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  box-shadow:
+    0 -10px 50px rgba(0, 0, 0, 0.75),
+    0 0 40px rgba(166, 255, 0, 0.12);
+  animation: dossier-up 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+@keyframes dossier-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.dossier::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--lime), var(--cyan), var(--magenta), var(--orange));
+  box-shadow: 0 0 14px rgba(166, 255, 0, 0.6);
+}
+
+.dossier__bar {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 70px 0 30px;
+}
+
+.dossier__label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--dim);
+  font-weight: 700;
+}
+
+.dossier__mini-portal {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px dashed rgba(166, 255, 0, 0.5);
+  animation: portal-spin 6s linear infinite;
+}
+
+.dossier__body {
+  min-height: 240px;
+  padding: 8px 30px 26px;
+}
+
+.dossier__body .not-found {
+  min-height: 220px;
+  padding: 12px;
+}
+
+.dossier__body .not-found__code {
+  font-size: 72px;
+}
+
+.dossier__loading {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.dossier__spinner {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 5px solid #1e2416;
+  border-top-color: var(--lime);
+  border-right-color: var(--orange);
+  animation: portal-spin 0.8s linear infinite;
+  box-shadow: 0 0 20px rgba(166, 255, 0, 0.35);
+}
+
+.dossier__warp-text {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.dossier__filled {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.dossier__avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  padding: 5px;
+  flex-shrink: 0;
+  background: conic-gradient(
+    from 0deg,
+    var(--lime),
+    var(--cyan),
+    var(--magenta),
+    var(--orange),
+    var(--lime)
+  );
+  animation: portal-spin 9s linear infinite;
+  box-shadow: 0 0 30px rgba(166, 255, 0, 0.3);
+}
+
+.dossier__avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #000;
+  overflow: hidden;
+  background: #0a0a05;
+}
+
+.dossier__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: portal-spin 9s linear infinite reverse;
+}
+
+.dossier__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.dossier__name {
+  font-family: 'Bungee', sans-serif;
+  font-size: 32px;
+  color: var(--lime);
+  text-shadow:
+    3px 3px 0 #000,
+    0 0 24px rgba(166, 255, 0, 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dossier__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--ink);
+  border: 2px solid #000;
+  border-radius: 999px;
+  padding: 5px 14px;
+  background: #0d120a;
+}
+
+.dossier__fields {
+  flex: 1.2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.dossier__field {
+  background: #0d120a;
+  border: 2px solid #26301b;
+  border-left: 4px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.dossier__field span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+
+.dossier__field b {
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.dossier__field--hot {
+  border-left-color: var(--orange);
+}
+
+.dossier__field--hot b {
+  color: var(--orange);
+}
+
+.dossier__field--cool b {
+  color: var(--cyan);
+}
+
+.dossier__close {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 2px solid var(--magenta);
+  color: var(--magenta);
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: 0 0 12px rgba(255, 43, 214, 0.35);
+  transition: 0.2s;
+}
+
+.dossier__close:hover {
+  background: var(--magenta);
+  color: #14040e;
+  box-shadow: 0 0 24px rgba(255, 43, 214, 0.7);
+}
+
+@keyframes portal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

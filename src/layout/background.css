@@ -1,0 +1,64 @@
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(166, 255, 0, 0.07), transparent 60%),
+    radial-gradient(700px 500px at -10% 90%, rgba(255, 138, 0, 0.06), transparent 60%),
+    radial-gradient(800px 600px at 100% 100%, rgba(255, 43, 214, 0.05), transparent 60%), var(--bg);
+}
+
+.bg-fx__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(166, 255, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(166, 255, 0, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 85%);
+}
+
+.pulse {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: pulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0.8;
+  }
+}
+
+.spore {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  opacity: 0;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--op);
+  }
+  90% {
+    opacity: var(--op);
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(160deg);
+    opacity: 0;
+  }
+}
