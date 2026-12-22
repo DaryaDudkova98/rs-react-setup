@@ -92,12 +92,19 @@ describe('Catalog Search, Error, and About', () => {
     expect(fetchSpy).toHaveBeenLastCalledWith(expect.not.stringContaining('name='));
   }, 15000);
 
-  it('renders NotFound in place when API fails and renders About page', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: false, status: 500 } as Response);
+  it('renders Nothing found under search when API fails and resets search', async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue({ ok: false, status: 404 } as Response);
 
-    const { unmount } = renderCatalog('/catalog');
-    const headings = await screen.findAllByRole('heading', { name: /character not found/iu });
-    expect(headings.length).toBeGreaterThan(0);
+    const { unmount } = renderCatalog('/catalog?search=zzzz');
+    const emptyMessages = await screen.findAllByText(/nothing found/iu);
+    expect(emptyMessages.length).toBeGreaterThan(0);
+    expect(screen.getAllByPlaceholderText(/search characters/iu).length).toBeGreaterThan(0);
+
+    await user.click(screen.getAllByRole('button', { name: /reset search/iu })[0]);
+    expect(fetchSpy).toHaveBeenLastCalledWith(expect.not.stringContaining('name='));
     unmount();
 
     renderCatalog('/about');

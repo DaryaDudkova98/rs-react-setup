@@ -5,7 +5,6 @@ import type { Character } from '../../api/types';
 import { Hero } from './Hero';
 import { Search } from './Search';
 import { Pagination } from './Pagination';
-import { NotFound } from '../NotFound/NotFound';
 import './list.css';
 
 function statusClass(status: Character['status']): string {
@@ -68,39 +67,68 @@ function useCatalogParams() {
   return { page, search, handlePageChange, handleSearch };
 }
 
+type EmptyStateProps = {
+  hasSearch: boolean;
+  onReset: () => void;
+};
+
+function EmptyState({ hasSearch, onReset }: EmptyStateProps) {
+  return (
+    <output className="catalog__empty">
+      <p className="catalog__empty-text">Nothing found</p>
+      {hasSearch && (
+        <button type="button" className="catalog-search__btn" onClick={onReset}>
+          RESET SEARCH
+        </button>
+      )}
+    </output>
+  );
+}
+
 export function List() {
   const { page, search, handlePageChange, handleSearch } = useCatalogParams();
   const { search: rawSearch } = useLocation();
   const { id: selectedId } = useParams();
   const [randomSeed] = useState(() => Math.random());
   const { data, loading, error } = useCharacters(page, search);
-
-  if (error || loading || !data || data.results.length === 0) {
-    return error ? <NotFound /> : null;
-  }
-
-  const featured = data.results[Math.floor(randomSeed * data.results.length)];
+  const results = data?.results ?? [];
+  const isEmpty = !loading && (Boolean(error) || results.length === 0);
+  const featured = results.length > 0 ? results[Math.floor(randomSeed * results.length)] : null;
 
   return (
     <div className="catalog">
-      <Hero
-        featured={featured}
-        loadedCount={data.results.length}
-        totalCount={data.info.count}
-        totalPages={data.info.pages}
-      />
+      {featured && data && (
+        <Hero
+          featured={featured}
+          loadedCount={results.length}
+          totalCount={data.info.count}
+          totalPages={data.info.pages}
+        />
+      )}
       <Search key={search} value={search} onSearch={handleSearch} />
-      <div className="catalog__grid">
-        {data.results.map((character) => (
-          <CharacterCard
-            key={character.id}
-            character={character}
-            isSelected={String(character.id) === selectedId}
-            searchQuery={rawSearch}
-          />
-        ))}
-      </div>
-      <Pagination currentPage={page} totalPages={data.info.pages} onPageChange={handlePageChange} />
+      {isEmpty ? (
+        <EmptyState hasSearch={Boolean(search)} onReset={() => handleSearch('')} />
+      ) : (
+        <>
+          <div className="catalog__grid">
+            {results.map((character) => (
+              <CharacterCard
+                key={character.id}
+                character={character}
+                isSelected={String(character.id) === selectedId}
+                searchQuery={rawSearch}
+              />
+            ))}
+          </div>
+          {data && (
+            <Pagination
+              currentPage={page}
+              totalPages={data.info.pages}
+              onPageChange={handlePageChange}
+            />
+          )}
+        </>
+      )}
     </div>
   );
 }

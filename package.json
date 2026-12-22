@@ -16,6 +16,7 @@
     "coverage": "vitest run --coverage",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
+    "deploy": "node -e \"const { execSync } = require('node:child_process'); const fs = require('node:fs'); execSync('pnpm build', { stdio: 'inherit', env: { ...process.env, VITE_BASE_PATH: '/rs-react-setup/' } }); fs.copyFileSync('dist/index.html', 'dist/404.html'); execSync('pnpm exec gh-pages -d dist', { stdio: 'inherit' });\"",
     "verify:harness": "node scripts/verify-harness.mjs",
     "instructions:sync": "node scripts/sync-instructions.mjs",
     "prepare": "husky",
