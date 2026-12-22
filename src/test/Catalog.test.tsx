@@ -111,7 +111,7 @@ describe('Catalog Search, Error, and About', () => {
     expect(screen.getByRole('heading', { name: /darya dudkova/iu })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /rs school react course/iu })).toHaveAttribute(
       'href',
-      'https://rs.school',
+      'https://rs.school/courses/reactjs',
     );
   });
 });
