@@ -40,7 +40,7 @@ export function About() {
         </p>
         <div className="about__actions">
           <a
-            href="https://rs.school"
+            href="https://rs.school/courses/reactjs"
             target="_blank"
             rel="noopener noreferrer"
             className="about__course-link"
