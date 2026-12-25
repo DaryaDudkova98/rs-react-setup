@@ -1,0 +1,63 @@
+:root {
+  --quick-sand: #e0c58f;
+  --swan-wing: #f5f0e9;
+  --shellstone: #d9cbc2;
+  --royal-blue: #112250;
+  --sapphire: #d8d9db;
+  --creme: #eee4da;
+  --sand: #d8c4ac;
+  --dusty-pink: #c8a49f;
+  --burgundy: #4d0e13;
+  --gold-deep: #a67c2e;
+  --gold-soft: #8a6a3a;
+
+  --bg: var(--quick-sand);
+  --surface: var(--swan-wing);
+  --secondary: var(--shellstone);
+  --text: #2f0a0d;
+  --muted: #6b4a3a;
+  --accent: var(--burgundy);
+  --accent-text: var(--swan-wing);
+  --gold: var(--gold-deep);
+  --border: rgba(77, 14, 19, 0.35);
+  --shadow: rgba(77, 14, 19, 0.16);
+  --lace-color: var(--gold-soft);
+  --line: #b39a6b;
+  --ink-soft: #6b3a3e;
+  --vignette: radial-gradient(ellipse at center, transparent 55%, rgba(77, 14, 19, 0.14) 100%);
+  --lace-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23a67c2e' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M36 6c8 6 8 15 0 21-8-6-8-15 0-21z'/%3E%3Cpath d='M36 66c-8-6-8-15 0-21 8 6 8 15 0 21z'/%3E%3Cpath d='M6 36c6-8 15-8 21 0-6 8-15 8-21 0z'/%3E%3Cpath d='M66 36c-6 8-15 8-21 0 6-8 15-8 21 0z'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3Ccircle cx='36' cy='36' r='15'/%3E%3C/g%3E%3C/svg%3E");
+
+  --footer-bg: var(--burgundy);
+  --footer-ink: var(--swan-wing);
+  --footer-soft: #d9c6bd;
+  --footer-accent: var(--quick-sand);
+  --footer-line: var(--quick-sand);
+  --footer-lace: var(--quick-sand);
+
+  --theme-ease: 0.35s ease;
+}
+
+.dark {
+  --bg: var(--royal-blue);
+  --surface: var(--sapphire);
+  --secondary: #22345a;
+  --text: var(--swan-wing);
+  --muted: var(--sand);
+  --accent: var(--quick-sand);
+  --accent-text: var(--royal-blue);
+  --gold: var(--quick-sand);
+  --border: rgba(224, 197, 143, 0.45);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --lace-color: var(--quick-sand);
+  --line: var(--quick-sand);
+  --ink-soft: #cfd6e4;
+  --vignette: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.5) 100%);
+  --lace-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e0c58f' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M36 6c8 6 8 15 0 21-8-6-8-15 0-21z'/%3E%3Cpath d='M36 66c-8-6-8-15 0-21 8 6 8 15 0 21z'/%3E%3Cpath d='M6 36c6-8 15-8 21 0-6 8-15 8-21 0z'/%3E%3Cpath d='M66 36c-6 8-15 8-21 0 6-8 15-8 21 0z'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3Ccircle cx='36' cy='36' r='15'/%3E%3C/g%3E%3C/svg%3E");
+
+  --footer-bg: var(--sapphire);
+  --footer-ink: var(--swan-wing);
+  --footer-soft: #cdd7e6;
+  --footer-accent: var(--quick-sand);
+  --footer-line: var(--quick-sand);
+  --footer-lace: var(--quick-sand);
+}

@@ -1,0 +1,92 @@
+.main {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 50px;
+  text-align: center;
+  flex: 1;
+  width: 100%;
+}
+
+.page-title {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: 0.06em;
+}
+
+.page-subtitle {
+  margin: 0 0 30px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+  text-align: left;
+  list-style: none;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  padding: 5px;
+  box-shadow: 0 6px 18px var(--shadow);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px var(--shadow);
+}
+
+.card-frame {
+  border: 1px solid var(--border);
+  padding: 20px 15px 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 15px;
+  margin-bottom: 5px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-title {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.card-category {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.card-price {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: var(--accent);
+  margin: auto 0 15px;
+}
+
+.card-frame .btn-accent {
+  width: 100%;
+}

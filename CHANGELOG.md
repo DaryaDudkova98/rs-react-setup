@@ -47,3 +47,11 @@
 - **Decision & justification:** Router needed — the app has a catalog page and a separate cart page (`/cart`); React Router is already known from Task 2. Justification (student's words): "router is needed because there will be a main catalog page and then the cart".
 - **Concepts explained:** routing for multi-page SPA; why a separate `/cart` route needs a router; React Router as a familiar choice.
 - **TODO:** Define routes (catalog, cart) and the layout; set up router.
+
+## 2026-12-25 — Product source & product/cart item shape
+
+- **Did:** Chose the product data source and the product / cart item shape.
+- **Options considered:** FakeStore API vs local products data (`products.json`). Criteria: task suggestion, realism of fetching, stability in tests/CI, ease of mocking. Reading: `docs/TASK.md` → _What you'll build_ (FakeStore API or local `products.json`).
+- **Decision & justification:** FakeStore API — the task suggests it and it gives realistic fetch behavior.
+- **Concepts explained:** server data vs client state; why products stay out of the global store; which product fields the cart needs (`id`, `title`, `price`, `image`, `quantity`).
+- **TODO:** Define `CartItem` (`{ id, title, price, image, quantity }`), store state, actions, and the product-fetch hook.
