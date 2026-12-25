@@ -1,0 +1,79 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text);
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  background-color: var(--bg);
+  background-image: var(--lace-pattern), var(--vignette);
+  background-attachment: fixed;
+  transition:
+    background-color var(--theme-ease),
+    color var(--theme-ease);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  margin: 0.2em 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--gold);
+  padding: 10px 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.btn-accent:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.badge {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--secondary);
+  color: var(--text);
+  font-size: 13px;
+  text-align: center;
+}
