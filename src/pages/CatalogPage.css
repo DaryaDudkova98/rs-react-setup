@@ -90,3 +90,12 @@
 .card-frame .btn-accent {
   width: 100%;
 }
+
+.btn-accent {
+  border-radius: 40px;
+}
+
+.btn-accent:hover {
+  background-color: var(--gold);
+  border: 3px solid var(--border);
+}

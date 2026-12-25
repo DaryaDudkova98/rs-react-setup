@@ -6,11 +6,21 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Layout } from './layout/Layout';
 import { CatalogPage } from './pages/CatalogPage';
+
 export function App() {
   return (
-    <main>
-      <CatalogPage />
-    </main>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Navigate to="/catalog" replace />} />
+          <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/cart" element={<main className="main">Cart page</main>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }

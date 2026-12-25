@@ -1,0 +1,35 @@
+import { NavLink } from 'react-router-dom';
+import logo from '../img/logo.png';
+import './Header.css';
+
+export function Header() {
+  return (
+    <header className="header">
+      <div className="header-inner">
+        <NavLink to="/catalog" className="brand">
+          <img className="brand-logo" src={logo} alt="Bridgerton Shop logo" />
+          <span className="brand-text">
+            <span className="brand-name">Bridgerton Shop</span>
+            <span className="brand-sub">Curated wares for high society</span>
+          </span>
+        </NavLink>
+
+        <nav className="header-nav" aria-label="Main navigation">
+          <NavLink to="/catalog" className="header-link">
+            Catalog
+          </NavLink>
+        </nav>
+
+        <div className="header-actions">
+          <button type="button" className="btn btn-outline" aria-label="Toggle theme">
+            Dark theme
+          </button>
+          <button type="button" className="btn btn-outline" aria-label="Open cart">
+            Cart
+            <span className="badge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
