@@ -11,6 +11,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './hooks/ThemeContext';
 import { Layout } from './layout/Layout';
 import { CatalogPage } from './pages/CatalogPage';
+import { CartPage } from './pages/CartPage';
 
 export function App() {
   return (
@@ -20,7 +21,7 @@ export function App() {
           <Route element={<Layout />}>
             <Route index element={<Navigate to="/catalog" replace />} />
             <Route path="/catalog" element={<CatalogPage />} />
-            <Route path="/cart" element={<main className="main">Cart page</main>} />
+            <Route path="/cart" element={<CartPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
