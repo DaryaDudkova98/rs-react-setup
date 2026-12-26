@@ -1,7 +1,7 @@
-// src/layout/Footer.tsx
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { renderLacePaths } from './lace';
+import logo from '../img/logo.png';
 import './Footer.css';
 
 function FooterWave() {
@@ -34,6 +34,76 @@ function FooterWave() {
       <g className="lace-pico" />
       <g className="lace-fleur" />
     </svg>
+  );
+}
+
+function FooterBrand() {
+  return (
+    <div className="brand">
+      <img className="brand-logo" src={logo} alt="Bridgerton Shop logo" />
+      <h2>Bridgerton Shop</h2>
+      <p>
+        A purveyor of fine trinkets and refined delights of the Regency era. Delivered from London —
+        once a season, ahead of the gossip.
+      </p>
+    </div>
+  );
+}
+
+function FooterNav() {
+  return (
+    <>
+      <nav aria-label="Shop">
+        <h3>Shop</h3>
+        <ul>
+          <li>
+            <Link to="/?category=new#catalog">Season&rsquo;s Novelties</Link>
+          </li>
+          <li>
+            <Link to="/?category=accessories#catalog">Gloves &amp; Fans</Link>
+          </li>
+          <li>
+            <Link to="/?category=jewelry#catalog">Jewellery</Link>
+          </li>
+          <li>
+            <Link to="/?category=gentlemen#catalog">For Gentlemen</Link>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Service">
+        <h3>Service</h3>
+        <ul>
+          <li>
+            <Link to="/delivery">Delivery</Link>
+          </li>
+          <li>
+            <Link to="/returns">Returns</Link>
+          </li>
+          <li>
+            <Link to="/sizes">Size Guide</Link>
+          </li>
+          <li>
+            <Link to="/faq">FAQ</Link>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Contacts">
+        <h3>Contacts</h3>
+        <ul>
+          <li>
+            <a href="mailto:hello@bridgerton.shop">hello@bridgerton.shop</a>
+          </li>
+          <li>
+            <a href="tel:+375170000000">+375 (17) 000-00-00</a>
+          </li>
+          <li>
+            <Link to="/contacts">1 Mayfair Street</Link>
+          </li>
+        </ul>
+      </nav>
+    </>
   );
 }
 
@@ -75,65 +145,8 @@ export function Footer() {
       <FooterWave />
       <div className="footer-body">
         <div className="footer-inner">
-          <div className="brand">
-            <img className="brand-logo" src="/logo.svg" alt="Bridgerton Shop logo" />
-            <h2>Bridgerton Shop</h2>
-            <p>
-              A purveyor of fine trinkets and refined delights of the Regency era. Delivered from
-              London — once a season, ahead of the gossip.
-            </p>
-          </div>
-
-          <nav aria-label="Shop">
-            <h3>Shop</h3>
-            <ul>
-              <li>
-                <Link to="/?category=new#catalog">Season&rsquo;s Novelties</Link>
-              </li>
-              <li>
-                <Link to="/?category=accessories#catalog">Gloves &amp; Fans</Link>
-              </li>
-              <li>
-                <Link to="/?category=jewelry#catalog">Jewellery</Link>
-              </li>
-              <li>
-                <Link to="/?category=gentlemen#catalog">For Gentlemen</Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Service">
-            <h3>Service</h3>
-            <ul>
-              <li>
-                <Link to="/delivery">Delivery</Link>
-              </li>
-              <li>
-                <Link to="/returns">Returns</Link>
-              </li>
-              <li>
-                <Link to="/sizes">Size Guide</Link>
-              </li>
-              <li>
-                <Link to="/faq">FAQ</Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Contacts">
-            <h3>Contacts</h3>
-            <ul>
-              <li>
-                <a href="mailto:hello@bridgerton.shop">hello@bridgerton.shop</a>
-              </li>
-              <li>
-                <a href="tel:+375170000000">+375 (17) 000-00-00</a>
-              </li>
-              <li>
-                <Link to="/contacts">1 Mayfair Street</Link>
-              </li>
-            </ul>
-          </nav>
+          <FooterBrand />
+          <FooterNav />
         </div>
         <FooterBottom />
       </div>

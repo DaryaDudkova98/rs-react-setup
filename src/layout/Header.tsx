@@ -2,7 +2,12 @@ import { NavLink } from 'react-router-dom';
 import logo from '../img/logo.png';
 import './Header.css';
 
-export function Header() {
+interface HeaderProps {
+  onOpenCart: () => void;
+  cartCount?: number;
+}
+
+export function Header({ onOpenCart, cartCount = 0 }: HeaderProps) {
   return (
     <header className="header">
       <div className="header-inner">
@@ -24,9 +29,14 @@ export function Header() {
           <button type="button" className="btn btn-outline" aria-label="Toggle theme">
             Dark theme
           </button>
-          <button type="button" className="btn btn-outline" aria-label="Open cart">
+          <button
+            type="button"
+            className="btn btn-outline"
+            aria-label="Open cart"
+            onClick={onOpenCart}
+          >
             Cart
-            <span className="badge">0</span>
+            <span className="badge">{cartCount}</span>
           </button>
         </div>
       </div>
