@@ -10,7 +10,7 @@ export function Layout() {
 
   return (
     <div className="layout">
-      <Header onOpenCart={() => setIsCartOpen(true)} cartCount={0} />
+      <Header onOpenCart={() => setIsCartOpen(true)} />
 
       <main className="main">
         <Outlet />

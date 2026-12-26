@@ -1,13 +1,15 @@
 import { NavLink } from 'react-router-dom';
+import { useCartStore, selectItemCount } from '../store/cartStore';
 import logo from '../img/logo.png';
 import './Header.css';
 
 interface HeaderProps {
   onOpenCart: () => void;
-  cartCount?: number;
 }
 
-export function Header({ onOpenCart, cartCount = 0 }: HeaderProps) {
+export function Header({ onOpenCart }: HeaderProps) {
+  const cartCount = useCartStore(selectItemCount);
+
   return (
     <header className="header">
       <div className="header-inner">

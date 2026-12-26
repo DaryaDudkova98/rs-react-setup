@@ -1,21 +1,11 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useCartStore, selectCartItems, selectTotal, type CartItem } from '../store/cartStore';
 import './CartFlyout.css';
-
-export interface CartItem {
-  id: string | number;
-  title: string;
-  price: number;
-  quantity: number;
-}
 
 interface CartFlyoutProps {
   isOpen: boolean;
   onClose: () => void;
-  items?: CartItem[];
-  onUpdateQty?: (id: string | number, delta: number) => void;
-  onRemove?: (id: string | number) => void;
-  onCheckout?: () => void;
 }
 
 function useCartLock(isOpen: boolean, onClose: () => void) {
@@ -70,50 +60,35 @@ function CartHeader({ onClose }: { onClose: () => void }) {
   );
 }
 
-interface CartItemRowProps {
-  item: CartItem;
-  onUpdateQty?: (id: string | number, delta: number) => void;
-  onRemove?: (id: string | number) => void;
-}
+function CartItemRow({ item }: { item: CartItem }) {
+  const updateQty = useCartStore((state) => state.updateQty);
+  const removeItem = useCartStore((state) => state.removeItem);
 
-function CartItemRow({ item, onUpdateQty, onRemove }: CartItemRowProps) {
   return (
     <li className="cart-item">
       <span className="cart-item-title">{item.title}</span>
       <span className="cart-item-price">{(item.price * item.quantity).toFixed(2)} $</span>
 
       <div className="qty">
-        <button
-          type="button"
-          onClick={() => onUpdateQty?.(item.id, -1)}
-          aria-label="Decrease quantity"
-        >
+        <button type="button" onClick={() => updateQty(item.id, -1)} aria-label="Decrease quantity">
           −
         </button>
         <span>{item.quantity}</span>
-        <button
-          type="button"
-          onClick={() => onUpdateQty?.(item.id, 1)}
-          aria-label="Increase quantity"
-        >
+        <button type="button" onClick={() => updateQty(item.id, 1)} aria-label="Increase quantity">
           +
         </button>
       </div>
 
-      <button type="button" className="btn-remove" onClick={() => onRemove?.(item.id)}>
+      <button type="button" className="btn-remove" onClick={() => removeItem(item.id)}>
         Remove
       </button>
     </li>
   );
 }
 
-interface CartBodyProps {
-  items: CartItem[];
-  onUpdateQty?: (id: string | number, delta: number) => void;
-  onRemove?: (id: string | number) => void;
-}
+function CartBody() {
+  const items = useCartStore(selectCartItems);
 
-function CartBody({ items, onUpdateQty, onRemove }: CartBodyProps) {
   if (items.length === 0) {
     return <p className="cart-empty">Empty for now — Your Grace has yet to make a selection.</p>;
   }
@@ -121,20 +96,22 @@ function CartBody({ items, onUpdateQty, onRemove }: CartBodyProps) {
   return (
     <ul className="cart-list">
       {items.map((item) => (
-        <CartItemRow key={item.id} item={item} onUpdateQty={onUpdateQty} onRemove={onRemove} />
+        <CartItemRow key={item.id} item={item} />
       ))}
     </ul>
   );
 }
 
-interface CartFooterProps {
-  total: number;
-  isEmpty: boolean;
-  onClose: () => void;
-  onCheckout?: () => void;
-}
+function CartFooter({ onClose }: { onClose: () => void }) {
+  const total = useCartStore(selectTotal);
+  const isEmpty = useCartStore((state) => state.items.length === 0);
+  const clearCart = useCartStore((state) => state.clearCart);
 
-function CartFooter({ total, isEmpty, onClose, onCheckout }: CartFooterProps) {
+  const handleCheckout = () => {
+    clearCart();
+    onClose();
+  };
+
   return (
     <div className="cart-footer">
       <div className="cart-total">
@@ -146,23 +123,15 @@ function CartFooter({ total, isEmpty, onClose, onCheckout }: CartFooterProps) {
         View full cart
       </Link>
 
-      <button type="button" className="cart-checkout" onClick={onCheckout} disabled={isEmpty}>
+      <button type="button" className="cart-checkout" onClick={handleCheckout} disabled={isEmpty}>
         PROCEED TO CHECKOUT
       </button>
     </div>
   );
 }
 
-export function CartFlyout({
-  isOpen,
-  onClose,
-  items = [],
-  onUpdateQty,
-  onRemove,
-  onCheckout,
-}: CartFlyoutProps) {
+export function CartFlyout({ isOpen, onClose }: CartFlyoutProps) {
   useCartLock(isOpen, onClose);
-  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
     <>
@@ -174,13 +143,8 @@ export function CartFlyout({
       />
       <aside className={`cart-flyout ${isOpen ? 'open' : ''}`} aria-hidden={!isOpen}>
         <CartHeader onClose={onClose} />
-        <CartBody items={items} onUpdateQty={onUpdateQty} onRemove={onRemove} />
-        <CartFooter
-          total={total}
-          isEmpty={items.length === 0}
-          onClose={onClose}
-          onCheckout={onCheckout}
-        />
+        <CartBody />
+        <CartFooter onClose={onClose} />
       </aside>
     </>
   );

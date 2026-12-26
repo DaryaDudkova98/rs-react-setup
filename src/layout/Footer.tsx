@@ -50,6 +50,25 @@ function FooterBrand() {
   );
 }
 
+function FooterContacts() {
+  return (
+    <nav aria-label="Contacts">
+      <h3>Contacts</h3>
+      <ul>
+        <li>
+          <a href="mailto:hello@bridgerton.shop">hello@bridgerton.shop</a>
+        </li>
+        <li>
+          <a href="tel:+375170000000">+375 (17) 000-00-00</a>
+        </li>
+        <li>
+          <Link to="/contacts">1 Mayfair Street</Link>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
 function FooterNav() {
   return (
     <>
@@ -89,20 +108,7 @@ function FooterNav() {
         </ul>
       </nav>
 
-      <nav aria-label="Contacts">
-        <h3>Contacts</h3>
-        <ul>
-          <li>
-            <a href="mailto:hello@bridgerton.shop">hello@bridgerton.shop</a>
-          </li>
-          <li>
-            <a href="tel:+375170000000">+375 (17) 000-00-00</a>
-          </li>
-          <li>
-            <Link to="/contacts">1 Mayfair Street</Link>
-          </li>
-        </ul>
-      </nav>
+      <FooterContacts />
     </>
   );
 }
