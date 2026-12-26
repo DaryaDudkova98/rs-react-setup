@@ -8,19 +8,22 @@
  */
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './hooks/ThemeContext';
 import { Layout } from './layout/Layout';
 import { CatalogPage } from './pages/CatalogPage';
 
 export function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Navigate to="/catalog" replace />} />
-          <Route path="/catalog" element={<CatalogPage />} />
-          <Route path="/cart" element={<main className="main">Cart page</main>} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Navigate to="/catalog" replace />} />
+            <Route path="/catalog" element={<CatalogPage />} />
+            <Route path="/cart" element={<main className="main">Cart page</main>} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

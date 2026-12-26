@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { useCartStore, selectItemCount } from '../store/cartStore';
+import { useTheme } from '../hooks/ThemeContext';
 import logo from '../img/logo.png';
 import './Header.css';
 
@@ -9,6 +10,7 @@ interface HeaderProps {
 
 export function Header({ onOpenCart }: HeaderProps) {
   const cartCount = useCartStore(selectItemCount);
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <header className="header">
@@ -28,8 +30,13 @@ export function Header({ onOpenCart }: HeaderProps) {
         </nav>
 
         <div className="header-actions">
-          <button type="button" className="btn btn-outline" aria-label="Toggle theme">
-            Dark theme
+          <button
+            type="button"
+            className="btn btn-outline"
+            aria-label="Toggle theme"
+            onClick={toggleTheme}
+          >
+            {theme === 'light' ? 'Dark theme' : 'Light theme'}
           </button>
           <button
             type="button"

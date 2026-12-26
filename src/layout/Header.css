@@ -54,7 +54,7 @@
 .header-nav {
   display: flex;
   gap: 16px;
-  margin-left: 16px;
+  margin-left: 1px;
 }
 
 .header-link {
@@ -86,4 +86,8 @@
 .btn-outline {
   border-radius: 40px;
   width: 120px;
+}
+
+.header-nav {
+  margin: 0 !important;
 }
