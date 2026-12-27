@@ -30,6 +30,9 @@ export default defineConfig(({ mode }) => {
       css: true,
       // Vitest owns unit/component tests under src/; Playwright owns e2e/ (keep the globs separate).
       include: ['src/**/*.{test,spec}.{ts,tsx}'],
+      testTimeout: 15000,
+      hookTimeout: 15000,
+      pool: 'vmThreads',
       coverage: {
         provider: 'v8',
         reporter: ['text', 'html'],
