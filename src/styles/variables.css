@@ -1,0 +1,27 @@
+:root {
+  --lime: #a6ff00;
+  --cyan: #00f0ff;
+  --magenta: #ff2bd6;
+  --orange: #ff8a00;
+  --purple: #9d4edd;
+
+  --bg: #0b0e08;
+  --panel: #11150c;
+  --panel2: #161b0f;
+  --panel3: #0d120a;
+  --dossier-bg: #10150b;
+
+  --line: #2a3320;
+  --line2: #26301b;
+  --line3: #1e2416;
+
+  --ink: #f2ffe0;
+  --dim: #9ba88a;
+  --muted: #5c6850;
+  --text-about: #c9d4b4;
+  --text-unknown: #b9bfae;
+  --on-accent: #0a0a05;
+  --on-orange: #140800;
+  --on-magenta: #14040e;
+  --dot-unknown: #8a8f82;
+}

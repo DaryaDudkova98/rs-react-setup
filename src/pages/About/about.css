@@ -1,0 +1,191 @@
+.about {
+  display: flex;
+  gap: 56px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 500px;
+  padding: 34px;
+}
+
+.about__left {
+  flex: 1;
+}
+
+.about__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.about__kicker::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: var(--orange);
+  box-shadow: 0 0 8px var(--orange);
+}
+
+.about__title {
+  font-family: 'Bungee', sans-serif;
+  font-size: 46px;
+  line-height: 1.08;
+  color: var(--magenta);
+  text-shadow:
+    4px 4px 0 #000,
+    0 0 30px rgba(255, 43, 214, 0.5);
+  margin-bottom: 24px;
+}
+
+.about__text {
+  color: #c9d4b4;
+  line-height: 1.75;
+  font-size: 14.5px;
+  margin-bottom: 18px;
+  max-width: 560px;
+}
+
+.about__text b {
+  color: var(--lime);
+}
+
+.about__actions {
+  margin-top: 28px;
+}
+
+.about__course-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 12px 24px;
+  color: var(--lime);
+  background: #0d120a;
+  border: 2px solid var(--lime);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 0 #000,
+    0 0 18px rgba(166, 255, 0, 0.35);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+
+.about__course-link::before {
+  content: '[';
+  color: var(--dim);
+}
+
+.about__course-link::after {
+  content: ']';
+  color: var(--dim);
+}
+
+.about__course-link:hover {
+  background: var(--lime);
+  color: #0a0a05;
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #000,
+    0 0 28px rgba(166, 255, 0, 0.7);
+}
+
+.about__course-link:hover::before,
+.about__course-link:hover::after {
+  color: #0a0a05;
+}
+
+.about__portal {
+  width: 320px;
+  height: 320px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24px;
+}
+
+.about__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 6px;
+  background: conic-gradient(
+    from 0deg,
+    var(--lime),
+    var(--cyan),
+    var(--magenta),
+    var(--orange),
+    var(--lime)
+  );
+  border: 4px solid #000;
+  box-shadow:
+    0 0 45px rgba(166, 255, 0, 0.35),
+    0 0 90px rgba(255, 43, 214, 0.2);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.about__avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.about__orbit {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  border: 2px dashed rgba(166, 255, 0, 0.4);
+  animation: about-spin 20s linear infinite reverse;
+}
+
+.about__orbit--outer {
+  inset: -48px;
+  border-color: rgba(255, 43, 214, 0.3);
+  animation: about-spin 30s linear infinite;
+}
+
+.about__sat {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid #000;
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+@keyframes about-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .about {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 56px;
+  }
+
+  .about__portal {
+    width: 240px;
+    height: 240px;
+    margin-right: 0;
+  }
+}
