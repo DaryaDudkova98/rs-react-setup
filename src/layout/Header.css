@@ -1,0 +1,35 @@
+.header {
+  width: 100%;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  box-sizing: border-box;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.logo img {
+  width: 28px;
+  height: 28px;
+}
+
+.logo-subtitle {
+  margin: 0;
+  font-family: 'Nexa Rust Slab', Georgia, serif;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1;
+  color: inherit;
+}

@@ -1,0 +1,118 @@
+:root {
+  --grad-base: #efe6d8;
+  --grad-1: #fff8ec;
+  --grad-2: #f3e2c9;
+  --grad-3: #e6ccaa;
+  --grad-4: #d6b58c;
+  --grad-5: #e8a64b;
+
+  --glass-bg: rgba(255, 250, 243, 0.55);
+  --glass-border: rgba(214, 181, 140, 0.45);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --glass-shadow: rgba(36, 27, 28, 0.08);
+  --glass-glow: rgba(232, 166, 75, 0.15);
+  --glass-text: #241b1c;
+
+  --text: #241b1c;
+
+  --bg-grad-base: #ede2d0;
+  --bg-grad-1: #fff6e6;
+  --bg-grad-2: #f4e1c4;
+  --bg-grad-3: #ead0a8;
+  --bg-grad-4: #dfbe8c;
+  --bg-grad-5: #d1a970;
+  --bg-grad-6: #c4955a;
+  --bg-grad-7: #b8854b;
+  --bg-grad-8: #cc9a60;
+  --bg-grad-9: #ddb47f;
+  --bg-grad-10: #ebd0ab;
+  --bg-grad-11: #e8a64b;
+
+  --border: #d6b58c;
+  --oldenAmber: #e8a64b;
+  --toggle-hover-bg: rgba(232, 166, 75, 0.14);
+  --toggle-focus: #e8a64b;
+  --toggle-icon: #4a3520;
+  --toggle-icon-fill: #e8d5b5;
+  --toggle-icon-stroke: #241b1c;
+}
+
+.dark {
+  --grad-base: #241b1c;
+  --grad-1: #241b1c;
+  --grad-2: #3d3539;
+  --grad-3: #4f484f;
+  --grad-4: #766058;
+  --grad-5: #f0b569;
+
+  --glass-bg: rgba(28, 21, 22, 0.55);
+  --glass-border: rgba(240, 181, 105, 0.2);
+  --glass-highlight: rgba(255, 248, 236, 0.12);
+  --glass-shadow: rgba(0, 0, 0, 0.35);
+  --glass-glow: rgba(240, 181, 105, 0.18);
+  --glass-text: #f5f1ec;
+
+  --text: #f5f1ec;
+
+  --bg-grad-base: #251d10;
+  --bg-grad-1: #251d10;
+  --bg-grad-2: #36230f;
+  --bg-grad-3: #492f1a;
+  --bg-grad-4: #563619;
+  --bg-grad-5: #573e3b;
+  --bg-grad-6: #6f4d43;
+  --bg-grad-7: #784c25;
+  --bg-grad-8: #89592f;
+  --bg-grad-9: #845c49;
+  --bg-grad-10: #936237;
+  --bg-grad-11: #b47a41;
+
+  --border: rgba(240, 181, 105, 0.3);
+  --oldenAmber: #f0b569;
+  --toggle-hover-bg: rgba(240, 181, 105, 0.16);
+  --toggle-focus: #f0b569;
+  --toggle-icon: #f5f1ec;
+  --toggle-icon-fill: rgba(245, 241, 236, 0.25);
+  --toggle-icon-stroke: #f5f1ec;
+}
+
+header,
+footer {
+  position: sticky;
+  z-index: 10;
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  color: var(--glass-text);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 1px 0 var(--glass-border),
+    0 8px 24px var(--glass-shadow),
+    0 0 24px var(--glass-glow);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+header {
+  top: 0;
+}
+
+footer {
+  bottom: 0;
+}
+
+@font-face {
+  font-family: 'Nexa Rust Slab';
+  src: url('../assets/fonts/NexaRustSlab-Trial-Black3.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Uni Neue';
+  src: url('../assets/fonts/UniNeue-Trial-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}

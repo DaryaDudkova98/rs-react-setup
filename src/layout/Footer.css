@@ -1,0 +1,78 @@
+.footer {
+  width: 100%;
+  margin-top: auto;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  color: var(--glass-text);
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.icon-rsschool {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+.link-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link-socials__gitHub,
+.link-socials__discord {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.link-socials__gitHub:hover,
+.link-socials__discord:hover {
+  opacity: 0.7;
+}
+
+.link-socials__gitHub a,
+.link-socials__discord a {
+  color: var(--glass-text);
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.link-socials__gitHub a:hover,
+.link-socials__discord a:hover {
+  color: var(--oldenAmber);
+}
+
+.icon-gitHub,
+.icon-discord {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  font-family: 'Uni Neue', 'Segoe UI Symbol', Arial, sans-serif;
+  color: var(--glass-text);
+}
+
+.footer-copy__symbol {
+  font-family: 'Segoe UI Symbol', Arial, sans-serif;
+}

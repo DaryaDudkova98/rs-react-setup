@@ -1,0 +1,47 @@
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--toggle-icon, #4a3520);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--oldenAmber);
+  background-color: var(--toggle-hover-bg);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--toggle-focus);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  display: block;
+  pointer-events: none;
+}
+
+.theme-toggle svg path[fill='currentColor'][opacity] {
+  fill: var(--toggle-icon-fill);
+  opacity: 1;
+}
+
+.theme-toggle svg path[stroke='currentColor'] {
+  stroke: var(--toggle-icon-stroke);
+}
