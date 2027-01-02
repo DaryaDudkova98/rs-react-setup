@@ -1,11 +1,23 @@
+import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { App } from '../App';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
+function renderWithQuery(ui: React.ReactElement) {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+        staleTime: Infinity,
+      },
+    },
+  });
+  return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>);
+}
+
 describe('App', () => {
   it('renders the starting heading', () => {
-    render(<App />);
+    renderWithQuery(<App />);
     expect(screen.getByRole('heading', { name: /github explorer/iu })).toBeInTheDocument();
   });
 });
