@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getUser, getRepo } from '../../api/github';
 import { useSearchStore } from '../../store/searchStore';
+import { getErrorMessage } from '../../utils/errorMessage';
 import { DetailContent } from './DetailContent';
 import { Spinner } from '../Spinner/Spinner';
 import CloseIcon from '../../assets/images/close-circle.svg?react';
@@ -28,11 +29,7 @@ function DetailModalBody({
 
       {isLoading && <Spinner size={48} />}
 
-      {isError && (
-        <p className="detail-modal__error">
-          {error instanceof Error && error.message === 'Not found' ? 'Not found' : 'Request failed'}
-        </p>
-      )}
+      {isError && <p className="detail-modal__error">{getErrorMessage(error)}</p>}
 
       {data && <DetailContent data={data} />}
     </>
@@ -60,6 +57,7 @@ export function DetailModal() {
 
   useDialogOpen(dialogRef, isDetailOpen);
   useDialogCancel(dialogRef, closeDetail);
+  useBodyScrollLock(isDetailOpen);
 
   const query = user ? userQuery : repoQuery;
   const { data, isLoading, isError, error } = query;
@@ -103,4 +101,20 @@ function useDialogCancel(ref: React.RefObject<HTMLDialogElement | null>, onCance
     dialog.addEventListener('cancel', handler);
     return () => dialog.removeEventListener('cancel', handler);
   }, [ref, onCancel]);
+}
+
+function useBodyScrollLock(locked: boolean) {
+  useEffect(() => {
+    if (!locked) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtml = html.style.overflow;
+    const prevBody = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = prevHtml;
+      body.style.overflow = prevBody;
+    };
+  }, [locked]);
 }

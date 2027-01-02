@@ -60,15 +60,21 @@ export interface GitHubUserRepo {
   stargazers_count: number;
 }
 
+export type ApiError = Error & { status?: number };
+
+function makeApiError(message: string, status?: number): ApiError {
+  return Object.assign(new Error(message), { status });
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url, {
     headers: { Accept: 'application/vnd.github+json' },
   });
-  if (res.status === 404) {
-    throw new Error('Not found');
-  }
   if (!res.ok) {
-    throw new Error(`GitHub API error: ${res.status}`);
+    throw makeApiError(
+      res.status === 404 ? 'Not found' : `GitHub API error: ${res.status}`,
+      res.status,
+    );
   }
   return (await res.json()) as T;
 }
@@ -96,7 +102,7 @@ export async function searchGithub<T>(
     },
   );
   if (!res.ok) {
-    throw new Error(`GitHub API error: ${res.status}`);
+    throw makeApiError(`GitHub API error: ${res.status}`, res.status);
   }
   return (await res.json()) as SearchResponse<T>;
 }

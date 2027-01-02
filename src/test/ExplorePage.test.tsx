@@ -48,7 +48,9 @@ describe('ExplorePage states', () => {
     useSearchStore.setState({ query: 'react' });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
     renderPage();
-    expect(await screen.findByText('GitHub API error: 500')).toBeInTheDocument();
+    expect(
+      await screen.findByText('GitHub server is unavailable. Try again later.'),
+    ).toBeInTheDocument();
   });
 
   it('shows results on success', async () => {

@@ -5,6 +5,7 @@ import { SearchResults } from '../components/SearchResults/SearchResults';
 import { Spinner } from '../components/Spinner/Spinner';
 import { ExploreError } from '../components/ExploreError/ExploreError';
 import { searchGithub, type GitHubUser, type GitHubRepo, type SearchResponse } from '../api/github';
+import { getErrorMessage } from '../utils/errorMessage';
 import { useSearchStore } from '../store/searchStore';
 import './ExplorePage.css';
 
@@ -33,12 +34,7 @@ export function ExplorePage() {
         </div>
       )}
 
-      {isError && (
-        <ExploreError
-          onRetry={() => refetch()}
-          message={error instanceof Error ? error.message : 'Request failed'}
-        />
-      )}
+      {isError && <ExploreError onRetry={() => refetch()} message={getErrorMessage(error)} />}
 
       {data && (
         <>

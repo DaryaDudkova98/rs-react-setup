@@ -48,7 +48,7 @@ describe('DetailContent', () => {
 
   it('renders repo', () => {
     render(<DetailContent data={repo} />);
-    expect(screen.getByText('octo/repo')).toBeInTheDocument();
+    expect(screen.getByText((_, el) => el?.textContent === 'octo/repo')).toBeInTheDocument();
     expect(screen.getByText('desc')).toBeInTheDocument();
     expect(screen.getByText('7')).toBeInTheDocument();
     expect(screen.getByText('2')).toBeInTheDocument();

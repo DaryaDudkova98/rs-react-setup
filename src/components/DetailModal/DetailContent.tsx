@@ -45,7 +45,11 @@ function UserDetail({ data }: { data: GitHubUserDetail }) {
 function RepoDetail({ data }: { data: GitHubRepoDetail }) {
   return (
     <div className="detail-content">
-      <h2 className="detail-content__title">{data.full_name}</h2>
+      <h2 className="detail-content__title">
+        {data.owner.login}
+        <span className="detail-content__symbol">/</span>
+        {data.name}
+      </h2>
       {data.description && <p className="detail-content__bio">{data.description}</p>}
       <dl className="detail-content__stats">
         <div>

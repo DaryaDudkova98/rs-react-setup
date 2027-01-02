@@ -80,17 +80,19 @@ describe('DetailModal states', () => {
     });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404 }));
     renderModal();
-    expect(await screen.findByText('Not found')).toBeInTheDocument();
+    expect(await screen.findByText('Not found.')).toBeInTheDocument();
   });
 
-  it('shows Request failed on non-404 error', async () => {
+  it('shows server error on 500', async () => {
     useSearchStore.setState({
       selectedItem: { type: 'repo', owner: 'octo', name: 'repo' },
       isDetailOpen: true,
     });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
     renderModal();
-    expect(await screen.findByText('Request failed')).toBeInTheDocument();
+    expect(
+      await screen.findByText('GitHub server is unavailable. Try again later.'),
+    ).toBeInTheDocument();
   });
 });
 
