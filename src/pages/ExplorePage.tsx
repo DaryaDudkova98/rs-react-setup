@@ -3,6 +3,7 @@ import { SearchBar } from '../components/SearchBar/SearchBar';
 import { Pagination } from '../components/Pagination/Pagination';
 import { SearchResults } from '../components/SearchResults/SearchResults';
 import { Spinner } from '../components/Spinner/Spinner';
+import { ExploreError } from '../components/ExploreError/ExploreError';
 import { searchGithub, type GitHubUser, type GitHubRepo, type SearchResponse } from '../api/github';
 import { useSearchStore } from '../store/searchStore';
 import './ExplorePage.css';
@@ -10,7 +11,9 @@ import './ExplorePage.css';
 export function ExplorePage() {
   const { type, query, page, perPage, setPage } = useSearchStore();
 
-  const { data, isLoading, isError, refetch } = useQuery<SearchResponse<GitHubUser | GitHubRepo>>({
+  const { data, isLoading, isError, error, refetch } = useQuery<
+    SearchResponse<GitHubUser | GitHubRepo>
+  >({
     queryKey: ['search', type, query, page, perPage],
     queryFn: () => searchGithub<GitHubUser | GitHubRepo>(type, query, page, perPage),
     enabled: query.trim().length > 0,
@@ -31,12 +34,10 @@ export function ExplorePage() {
       )}
 
       {isError && (
-        <div className="explore-page__status">
-          <p>Request failed</p>
-          <button type="button" onClick={() => refetch()}>
-            Retry
-          </button>
-        </div>
+        <ExploreError
+          onRetry={() => refetch()}
+          message={error instanceof Error ? error.message : 'Request failed'}
+        />
       )}
 
       {data && (

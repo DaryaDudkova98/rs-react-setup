@@ -9,8 +9,9 @@
 import { useEffect } from 'react';
 import { Header } from './layout/Header';
 import { ExplorePage } from './pages/ExplorePage';
-import { useThemeStore } from './store/themeStore';
 import { Footer } from './layout/Footer';
+import { DetailModal } from './components/DetailModal/DetailModal';
+import { useThemeStore } from './store/themeStore';
 
 export function App() {
   const theme = useThemeStore((s) => s.theme);
@@ -26,6 +27,7 @@ export function App() {
         <ExplorePage />
       </main>
       <Footer />
+      <DetailModal />
     </div>
   );
 }

@@ -31,6 +31,9 @@
   --bg-grad-10: #ebd0ab;
   --bg-grad-11: #e8a64b;
 
+  --content-login: #241b1c;
+  --content-login-hover: #000000;
+
   --border: #d6b58c;
   --oldenAmber: #e8a64b;
   --toggle-hover-bg: rgba(232, 166, 75, 0.14);
@@ -85,6 +88,9 @@
   --bg-grad-9: #845c49;
   --bg-grad-10: #936237;
   --bg-grad-11: #b47a41;
+
+  --content-login: #ffa530;
+  --content-login-hover: #e8a64b;
 
   --border: rgba(240, 181, 105, 0.3);
   --oldenAmber: #f0b569;
