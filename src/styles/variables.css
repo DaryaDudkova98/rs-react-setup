@@ -13,6 +13,9 @@
   --glass-glow: rgba(232, 166, 75, 0.15);
   --glass-text: #241b1c;
 
+  --dropdown-focus-ring: rgba(232, 166, 75, 0.25);
+  --dropdown-selected-text: #241b1c;
+
   --text: #241b1c;
 
   --bg-grad-base: #ede2d0;
@@ -35,6 +38,19 @@
   --toggle-icon: #4a3520;
   --toggle-icon-fill: #e8d5b5;
   --toggle-icon-stroke: #241b1c;
+
+  --spinner-arm-1: rgba(232, 166, 75, 0.85);
+  --spinner-arm-1-ghost: rgba(232, 166, 75, 0.35);
+  --spinner-arm-2: rgba(240, 181, 105, 0.75);
+  --spinner-arm-2-ghost: rgba(240, 181, 105, 0.3);
+  --spinner-arm-3: rgba(255, 248, 236, 0.6);
+  --spinner-core: #fff8ec;
+  --spinner-core-glow: rgba(240, 181, 105, 0.85);
+
+  --focus-ring: rgba(232, 166, 75, 0.25);
+  --on-amber: #241b1c;
+
+  color-scheme: light;
 }
 
 .dark {
@@ -51,6 +67,9 @@
   --glass-shadow: rgba(0, 0, 0, 0.35);
   --glass-glow: rgba(240, 181, 105, 0.18);
   --glass-text: #f5f1ec;
+
+  --dropdown-focus-ring: rgba(240, 181, 105, 0.25);
+  --dropdown-selected-text: #241b1c;
 
   --text: #f5f1ec;
 
@@ -74,6 +93,19 @@
   --toggle-icon: #f5f1ec;
   --toggle-icon-fill: rgba(245, 241, 236, 0.25);
   --toggle-icon-stroke: #f5f1ec;
+
+  --spinner-arm-1: rgba(240, 181, 105, 0.9);
+  --spinner-arm-1-ghost: rgba(240, 181, 105, 0.4);
+  --spinner-arm-2: rgba(255, 248, 236, 0.75);
+  --spinner-arm-2-ghost: rgba(255, 248, 236, 0.3);
+  --spinner-arm-3: rgba(232, 166, 75, 0.6);
+  --spinner-core: #fff8ec;
+  --spinner-core-glow: rgba(240, 181, 105, 0.9);
+
+  --focus-ring: rgba(240, 181, 105, 0.25);
+  --on-amber: #241b1c;
+
+  color-scheme: dark;
 }
 
 header,
