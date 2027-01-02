@@ -6,15 +6,28 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+import { useEffect } from 'react';
+import { Header } from './layout/Header';
+import { ExplorePage } from './pages/ExplorePage';
+import { Footer } from './layout/Footer';
+import { DetailModal } from './components/DetailModal/DetailModal';
+import { useThemeStore } from './store/themeStore';
+
 export function App() {
+  const theme = useThemeStore((s) => s.theme);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
   return (
-    <main>
-      <h1>GitHub Explorer — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div className="app">
+      <Header />
+      <main>
+        <ExplorePage />
+      </main>
+      <Footer />
+      <DetailModal />
+    </div>
   );
 }

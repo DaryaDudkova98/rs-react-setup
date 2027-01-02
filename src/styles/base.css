@@ -1,0 +1,59 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text, #241b1c);
+  font-family: 'Uni Neue', 'Cormorant Garamond', Georgia, sans-serif;
+  background-color: var(--bg-grad-base);
+  background-image:
+    radial-gradient(at 18% 18%, var(--bg-grad-1), transparent 70%),
+    radial-gradient(at 40% 6%, var(--bg-grad-2), transparent 70%),
+    radial-gradient(at 66% 8%, var(--bg-grad-3), transparent 70%),
+    radial-gradient(at 86% 23%, var(--bg-grad-4), transparent 70%),
+    radial-gradient(at 95% 47%, var(--bg-grad-5), transparent 70%),
+    radial-gradient(at 89% 72%, var(--bg-grad-6), transparent 70%),
+    radial-gradient(at 72% 89%, var(--bg-grad-7), transparent 70%),
+    radial-gradient(at 47% 95%, var(--bg-grad-8), transparent 70%),
+    radial-gradient(at 23% 86%, var(--bg-grad-9), transparent 70%),
+    radial-gradient(at 8% 66%, var(--bg-grad-10), transparent 70%),
+    radial-gradient(at 6% 40%, var(--bg-grad-11), transparent 70%);
+  background-attachment: fixed;
+  transition:
+    background-color var(--theme-ease, 0.3s ease),
+    color var(--theme-ease, 0.3s ease);
+}
+
+h1,
+.logo {
+  font-family: 'Nexa Rust Slab', Georgia, serif;
+  font-weight: 600;
+  margin: 0;
+}
+
+h2,
+h3 {
+  font-family: 'Uni Neue', 'Cormorant Garamond', Georgia, sans-serif;
+  font-weight: 700;
+  margin: 0.2em 0;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 50px 20px !important;
+  box-sizing: border-box;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  width: 100%;
+}

@@ -1,0 +1,18 @@
+.explore-page__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+}
+
+.explore-page__empty {
+  margin: 24px 0;
+  text-align: center;
+  color: var(--glass-text);
+  opacity: 0.7;
+}
