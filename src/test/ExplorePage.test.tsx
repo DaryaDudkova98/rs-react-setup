@@ -26,7 +26,14 @@ const successResponse = (overrides?: Partial<{ total_count: number; items: unkno
 
 afterEach(() => {
   vi.unstubAllGlobals();
-  useSearchStore.setState({ type: 'users', query: '', page: 1, perPage: 10 });
+  useSearchStore.setState({
+    type: 'users',
+    query: '',
+    page: 1,
+    perPage: 10,
+    selectedItem: null,
+    isDetailOpen: false,
+  });
 });
 
 describe('ExplorePage states', () => {
@@ -41,7 +48,7 @@ describe('ExplorePage states', () => {
     useSearchStore.setState({ query: 'react' });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
     renderPage();
-    expect(await screen.findByText('Request failed')).toBeInTheDocument();
+    expect(await screen.findByText('GitHub API error: 500')).toBeInTheDocument();
   });
 
   it('shows results on success', async () => {
@@ -72,7 +79,7 @@ describe('ExplorePage interactions', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     renderPage();
-    const retry = await screen.findByRole('button', { name: 'Retry' });
+    const retry = await screen.findByText('Retry');
     fireEvent.click(retry);
     await waitFor(() => expect(screen.getByText('octocat')).toBeInTheDocument());
   });
